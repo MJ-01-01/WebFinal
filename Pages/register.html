@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Register</title>
+    <script src="Scripts/register.js" defer></script>
+    <link rel="stylesheet" href="Css/stylesheets.css">
+</head>
+<body>
+    <main id="register-page">
+    <h1 id="register-h1">Account Registration</h1>
+    <img id="progress-bar" src="./images/progressbar1.svg" alt="progress bar step 1">
+    <br>
+    <div id="form-wrapper">
+    <form id="registerForm" autocomplete="off">
+    <h2>Riot Account</h2>
+    <div class="step active" id="step1">
+        <h3>Email Address</h3>
+        <label for="email">Email:</label>
+        <input 
+            type="email" 
+            id="email"
+            name="email"
+            placeholder="example@gmail.com"
+            required>
+        <br>
+        <div class="button-group">
+        <button id="first-next" class="Next-Button" type="button">Next</button>
+    </div>
+    <hr id="divider">
+    <h3 id="or">Or</h3>
+    <div class="or-option">
+    <a href="login.html">
+        <img src="./images/key.png" alt="login">
+        <span>Login</span>
+    </a>
+    </div>
+</div>
+    <div class="step" id="step2">
+        <h3>Riot Account Binding</h3>
+        <label for="username">Username:</label>
+        <input 
+            type="text" 
+            id="username"
+            name="username"
+            placeholder="Name#Tag"
+            pattern="[A-Za-z0-9]{3,16}#[0-9]{3,5}"
+            required>
+            <br>
+        <label for="password">Password:</label>
+        <div id="password-holder"><input 
+            type="password" 
+            id="password"
+            name="password"
+            placeholder="Password"
+            pattern="(?=.*[A-Za-z])(?=.*([0-9]|[!@#$%^&*])).{8,}"
+            required>
+            <img id="eyes" src="./images/eye-close.png" alt="closed eye icon">
+            </div>
+        <br><br>
+        <div class="button-group">
+        <button class="Back-Button" type="button">Back</button>
+        <button class="Next-Button" type="button">Next</button>
+        </div>
+    </div>
+
+    <div class="step" id="step3">
+        <h3>Payment Method</h3>
+        <p>Select your payment method:</p>
+
+        <input type="radio" id="DuitNowQR" name="payment" value="DuitNowQR" required>
+        <label for="DuitNowQR">DuitNow QR</label><br>
+        <img src="./images/duitnowlogo.jpg" alt="duit now logo">
+        <br>
+
+        <input type="radio" id="TNG" name="payment" value="TNG">
+        <label for="TNG">Touch 'n Go</label><br>
+        <img src="./images/tng.png" alt="touch 'n go logo">
+        <br>
+
+        <input type="radio" id="FPX" name="payment" value="FPX">
+        <label for="FPX">FPX</label><br>
+        <img src="./images/FPX-Logo.jpg" alt="FPX-Logo">
+        <br>
+
+        <input type="radio" id="Card" name="payment" value="Card">
+        <label for="Card">Card</label><br>
+        <img src="./images/card.jpg" alt="card logo">
+        <br><br>
+        <div class="button-group">
+        <button class="Back-Button" type="button">Back</button>
+        <button id="submit-register" type="submit">Register</button>
+    </div></div>
+</div>
+</form>
+</main>
+</body>
+</html>
