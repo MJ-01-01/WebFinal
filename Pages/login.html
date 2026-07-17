@@ -4,13 +4,29 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Login</title>
-    <script src="Scripts/login.js" defer></script>
-    <link rel="stylesheet" href="Css/stylesheets.css">
+    <script src="/Scripts/login.js" defer></script>
+    <link rel="stylesheet" href="/Css/stylesheets.css">
 </head>
 <body>
+    <nav id="navbar">
+    <ul class="nav-links">
+        <li><a href="index.html">Home</a></li>
+        <li><a href="catalogue.html">Catalogue</a></li>
+        <li><a href="redeem.html">Redeem</a></li>
+        <li><a href="team.html">Team</a></li>
+    </ul>
+
+    <ul class="nav-auth active" id="loggedout-auth">
+        <li><a href="/Pages/login.html" class="btn-login">Log In</a></li>
+        <li><a href="/Pages/register.html" class="btn-signup">Sign Up</a></li>
+    </ul>
+
+    <ul class="nav-auth" id="loggedin-auth">
+        <li><button class="btn-logout" id="logoutBtn">Log Out</button></li>
+    </ul>
+</nav>
     <main id="login-page">
     <h1 id="login-h1">Account Login</h1>
-    <br>
     <div id="form-wrapper">
     <form id="loginForm" autocomplete="off">
     <h2>Riot Account</h2>
@@ -32,7 +48,7 @@
                 name="password"
                 placeholder="Password"
                 required>
-            <img id="eyes" src="./images/eye-close.png" alt="closed eye icon">
+            <img id="eyes" src="/images/eye-close.png" alt="closed eye icon">
         </div>
         <br>
         <div id="login-button">
@@ -42,8 +58,8 @@
         <hr id="divider">
         <h3 id="or">Or</h3>
         <div class="or-option">
-            <a id="alternative-option" href="register.html">
-                <img src="./images/add.png" alt="register">
+            <a id="alternative-option" href="/Pages/register.html">
+                <img src="/images/add.png" alt="register">
                 <span>Register</span>
             </a>
         </div>

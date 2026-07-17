@@ -3,14 +3,31 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Register</title>
-    <script src="Scripts/register.js" defer></script>
-    <link rel="stylesheet" href="Css/stylesheets.css">
+    <title>Document</title>
+    <script src="/Scripts/register.js" defer></script>
+    <link rel="stylesheet" href="/Css/stylesheets.css">
 </head>
 <body>
+    <nav id="navbar">
+    <ul class="nav-links">
+        <li><a href="/Pages/index.html">Home</a></li>
+        <li><a href="/Pages/catalogue.html">Catalogue</a></li>
+        <li><a href="/Pages/redeem.html">Redeem</a></li>
+        <li><a href="/Pages/team.html">Team</a></li>
+    </ul>
+
+    <ul class="nav-auth active" id="loggedout-auth">
+        <li><a href="/Pages/login.html" class="btn-login">Log In</a></li>
+        <li><a href="/Pages/register.html" class="btn-signup">Sign Up</a></li>
+    </ul>
+
+    <ul class="nav-auth" id="loggedin-auth">
+        <li><button class="btn-logout" id="logoutBtn">Log Out</button></li>
+    </ul>
+</nav>
     <main id="register-page">
     <h1 id="register-h1">Account Registration</h1>
-    <img id="progress-bar" src="./images/progressbar1.svg" alt="progress bar step 1">
+    <img id="progress-bar" src="/images/progressbar1.svg" alt="progress bar step 1">
     <br>
     <div id="form-wrapper">
     <form id="registerForm" autocomplete="off">
@@ -31,8 +48,8 @@
     <hr id="divider">
     <h3 id="or">Or</h3>
     <div class="or-option">
-    <a href="login.html">
-        <img src="./images/key.png" alt="login">
+    <a href="/Pages/login.html">
+        <img src="/images/key.png" alt="login">
         <span>Login</span>
     </a>
     </div>
@@ -56,7 +73,7 @@
             placeholder="Password"
             pattern="(?=.*[A-Za-z])(?=.*([0-9]|[!@#$%^&*])).{8,}"
             required>
-            <img id="eyes" src="./images/eye-close.png" alt="closed eye icon">
+            <img id="eyes" src="/images/eye-close.png" alt="closed eye icon">
             </div>
         <br><br>
         <div class="button-group">
@@ -71,22 +88,22 @@
 
         <input type="radio" id="DuitNowQR" name="payment" value="DuitNowQR" required>
         <label for="DuitNowQR">DuitNow QR</label><br>
-        <img src="./images/duitnowlogo.jpg" alt="duit now logo">
+        <img src="/images/duitnowlogo.jpg" alt="duit now logo">
         <br>
 
         <input type="radio" id="TNG" name="payment" value="TNG">
         <label for="TNG">Touch 'n Go</label><br>
-        <img src="./images/tng.png" alt="touch 'n go logo">
+        <img src="/images/tng.png" alt="touch 'n go logo">
         <br>
 
         <input type="radio" id="FPX" name="payment" value="FPX">
         <label for="FPX">FPX</label><br>
-        <img src="./images/FPX-Logo.jpg" alt="FPX-Logo">
+        <img src="/images/FPX-Logo.jpg" alt="FPX-Logo">
         <br>
 
         <input type="radio" id="Card" name="payment" value="Card">
         <label for="Card">Card</label><br>
-        <img src="./images/card.jpg" alt="card logo">
+        <img src="/images/card.jpg" alt="card logo">
         <br><br>
         <div class="button-group">
         <button class="Back-Button" type="button">Back</button>
