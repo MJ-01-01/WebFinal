@@ -4,11 +4,11 @@ function activateNavbar() {
     const loggedInAuth = document.getElementById('loggedin-auth');
 
     if (isLoggedIn) {
-        loggedOutAuth.classList.remove('active');
-        loggedInAuth.classList.add('active');
+        loggedOutAuth.classList.remove('offline');
+        loggedInAuth.classList.add('offline');
     } else {
-        loggedInAuth.classList.remove('active');
-        loggedOutAuth.classList.add('active');
+        loggedInAuth.classList.remove('offline');
+        loggedOutAuth.classList.add('offline');
     }
 }
 document.addEventListener('DOMContentLoaded', activateNavbar);
