@@ -279,6 +279,35 @@ nav ul {
 #form-wrapper .Back-Button:hover{
     background:#444444;
 }
+/* footer */
+.site-footer {
+    background-color: var(--valo-card);
+    color: var(--valo-white);
+    border-top: 3px solid var(--valo-red);
+    padding: 1rem 1rem;
+    margin-top: 15%;
+    font-size: 0.85rem;
+    line-height: 1.5;
+    text-align: center;
+}
+
+.footer-disclaimer p {
+    max-width: 700px;
+    margin: 8px auto;
+    color: var(--valo-muted);
+}
+
+.footer-disclaimer strong {
+    color: var(--valo-white);
+}
+
+.footer-copy {
+    margin-top: 16px;
+    opacity: 0.6;
+    font-size: 0.75rem;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+}
 /* animation */
 
 #form-wrapper .step{
