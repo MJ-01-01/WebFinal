@@ -3,23 +3,24 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Document</title>
+    <title>Register</title>
     <script src="/Scripts/register.js" defer></script>
     <link rel="stylesheet" href="/Css/stylesheets.css">
 </head>
 <body>
     <header class="catalog-header">
-    <a href="index.html" class="logo">VALOSHOP</a>
+    <!-- Clicking the logo clears out active filters by refreshing the page -->
+    <a href="/Pages/index.html" class="logo">VALOSHOP</a>
     <nav class="catalog-nav" aria-label="Main Navigation">
         <ul>
-            <li><a href="#">Home</a></li>
-            <li><a href="#" >Catalogue</a></li>
-            <li><a href="#">Redeem</a></li>
-            <li><a href="#">Team</a></li>
+            <li><a href="/Pages/index.html">Home</a></li>
+            <li><a href="/Pages/catalog.html">Catalogue</a></li>
+            <li><a href="/Pages/redeem.html">Redeem</a></li>
+            <li><a href="/Pages/team.html">Team</a></li>
         </ul>
         <ul class="nav-auth offline" id="loggedout-auth">
-            <li><a href="login.html" class="btn-login">Log In</a></li>
-            <li><a href="register.html" class="btn-signup">Sign Up</a></li>
+            <li><a href="/Pages/login.html" class="btn-login">Log In</a></li>
+            <li><a href="/Pages/register.html" class="btn-signup">Sign Up</a></li>
         </ul>
 
         <ul class="nav-auth" id="loggedin-auth">
