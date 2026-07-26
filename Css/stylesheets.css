@@ -91,7 +91,7 @@ nav ul {
     align-items: center;
 }
 
-#register-page *, #login-page *{
+#register-page *, #login-page *, #team-page *{
     box-sizing: border-box;
     
 }
@@ -101,7 +101,7 @@ nav ul {
     width: 100%;
     max-width: 20rem;
 }
-#register-page #register-h1, #login-page #login-h1 {
+#register-h1, #login-h1, #team-h1  {
     color: var(--valo-red);
     font-size: 2rem;
     letter-spacing: 3px;
@@ -319,6 +319,63 @@ nav ul {
     animation:fade .35s ease;
 }
 
+/* team */
+#team-page {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 60px 2rem;
+    text-align: center;
+}
+
+#team-members {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 30px;
+    max-width: 1000px;
+    width: 100%;
+}
+
+.teammate {
+    background: var(--valo-card);
+    border: 1px solid var(--valo-border);
+    border-top: 4px solid var(--valo-red);
+    border-radius: 5px;
+    padding: 25px 15px;
+    text-decoration: none;
+    color: var(--valo-white);
+    transition: transform 0.25s ease, border-top-color 0.25s ease;
+}
+
+.teammate:hover {
+    transform: translateY(-6px);
+}
+
+.teammate img {
+    width: 110px;
+    height: 110px;
+    object-fit: cover;
+    border-radius: 50%;
+    border: 3px solid var(--valo-border);
+    margin-bottom: 15px;
+}
+
+.teammate h3 {
+    margin: 0 0 6px;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    font-size: 1.1rem;
+}
+
+.teammate p {
+    margin: 0;
+    color: var(--valo-muted);
+    font-size: 0.9rem;
+}
+.teammate p span {
+    color: var(--valo-white);
+    font-size: 1rem;
+}
 @keyframes fade{
     from{
         opacity:0;
