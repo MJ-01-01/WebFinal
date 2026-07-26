@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login</title>
+    <script src="/Scripts/login.js" defer></script>
+    <link rel="stylesheet" href="/Css/stylesheets.css">
+</head>
+<body>
+    <header class="catalog-header">
+    <!-- Clicking the logo clears out active filters by refreshing the page -->
+    <a href="index.html" class="logo">VALOSHOP</a>
+    <nav class="catalog-nav" aria-label="Main Navigation">
+        <ul>
+            <li><a href="#">Home</a></li>
+            <li><a href="#">Catalogue</a></li>
+            <li><a href="#">Redeem</a></li>
+            <li><a href="team.html">Team</a></li>
+        </ul>
+        <ul class="nav-auth offline" id="loggedout-auth">
+            <li><a href="login.html" class="btn-login">Log In</a></li>
+            <li><a href="register.html" class="btn-signup">Sign Up</a></li>
+        </ul>
+
+        <ul class="nav-auth" id="loggedin-auth">
+            <li><button class="btn-logout" id="logoutBtn">Log Out</button></li>
+        </ul>
+    </nav>
+</header>
+    <main id="team-page">
+    <h1 id="team-h1">Team Members</h1>
+    <div id="team-members">
+        <a href="name1Portfolio.html" class="teammate">
+            <img src="/Images/teammate1.jpg" alt="Teammate 1">
+            <h3>Name One</h3>
+            <p>Role / Contribution</p>
+        </a>
+        <a href="miguelPortfolio.html" class="teammate">
+            <img src="/images/MiguelPhoto.jpg" alt="Miguel's Photo">
+            <h3>Jan Miguel Olazo Milan</h3>
+            <p>Role / Contribution</p>
+            <p><span>Pages: </span>Register.html, login.html, team.html</p>
+            <p><span>Features: </span>navbar, footer, working authorization(registration, login, and logout)</p>
+        </a>
+        <a href="name3Portfolio.html" class="teammate">
+            <img src="/Images/teammate3.jpg" alt="Teammate 3">
+            <h3>Name Three</h3>
+            <p>Role / Contribution</p>
+        </a>
+        <a href="name4Portfolio.html" class="teammate">
+            <img src="/Images/teammate4.jpg" alt="Teammate 4">
+            <h3>Name Four</h3>
+            <p>Role / Contribution</p>
+        </a>
+    </div>
+</main>
+    <footer class="site-footer">
+  <div class="footer-disclaimer">
+    <p>
+      This is a student project made for academic purposes only. 
+      Everything on this site is <strong>fake and not real</strong>
+      it is <strong>not affiliated with or endorsed by Riot Games</strong>.
+    </p>
+    <p>
+      Please <strong>do not enter any real personal information</strong> 
+      (real names, real emails, real passwords, etc.). Any data you submit 
+      is stored locally in your browser only and is not sent anywhere.
+    </p>
+    <p>
+      However we are <strong>not responsible</strong> for any data you choose to 
+      enter or any consequences of using this demo site.
+    </p>
+    <p class="footer-copy">&copy; 2026 Student Project For educational use only.</p>
+  </div>
+</footer>
+</body>
+</html>
