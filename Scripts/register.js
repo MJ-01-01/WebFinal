@@ -27,7 +27,7 @@ function updateProgressBar(stepDiv) {
     progressbar.alt = `progress bar step ${stepNumber}`;
 }
 // next page button
-function gotonextpage(event) {
+function goToNextPage(event) {
 const currentStepDiv = event.target.closest('.step');
 const nextStepDiv = currentStepDiv.nextElementSibling;
         
@@ -40,7 +40,7 @@ for (const input of inputs) {
 nextStepDiv.classList.add('active');
 updateProgressBar(nextStepDiv);}
 // prev page button
-function gotopreviouspage(event) {
+function goToPreviousPage(event) {
 const currentStepDiv = event.target.closest('.step');
 const prevStepDiv = currentStepDiv.previousElementSibling;
 currentStepDiv.classList.remove('active');
@@ -48,10 +48,10 @@ prevStepDiv.classList.add('active');
 updateProgressBar(prevStepDiv);}
 
 document.querySelectorAll('.Next-Button').forEach( function(button) {
-button.addEventListener("click", gotonextpage);});
+button.addEventListener("click", goToNextPage);});
 
 document.querySelectorAll('.Back-Button').forEach( function(button) {
-button.addEventListener("click", gotopreviouspage);});
+button.addEventListener("click", goToPreviousPage);});
 // show password
 const eye = document.getElementById('eyes');
 const passwordInput = document.getElementById('password');

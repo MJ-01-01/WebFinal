@@ -12,8 +12,8 @@ function activateNavbar() {
     }
 }
 document.addEventListener('DOMContentLoaded', activateNavbar);
-
-document.getElementById('logoutBtn').addEventListener('click', () => {
+//same as function() just more concise
+document.getElementById('logoutBtn').addEventListener('click', () => { 
     sessionStorage.setItem('isLoggedIn', 'false');
     activateNavbar();
     window.location.href = 'index.html';
