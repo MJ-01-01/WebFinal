@@ -25,13 +25,13 @@ body {
     display: flex;
 }
 
-.catalog-header {
+.main-header {
     background-color: var(--valo-card);
     border-bottom: 1px solid var(--valo-border);
     display: flex;
     padding: 1rem 2rem;
 }
-.catalog-nav {
+.main-nav {
     display: flex;
     align-items: center;
     justify-content: space-between;
@@ -292,7 +292,6 @@ nav ul {
 }
 
 .footer-disclaimer p {
-    max-width: 700px;
     margin: 8px auto;
     color: var(--valo-muted);
 }
