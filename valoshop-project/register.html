@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Register</title>
+    <script src="./js/global.js" defer></script>
+    <script src="./js/register.js" defer></script>
+    <link rel="stylesheet" href="./css/auth_team.css">
+    <link rel="stylesheet" href="./css/global.css">
+</head>
+<body>
+    <!-- standard nav for all the pages -->
+    <header class="site-header catalog-header">
+        <a href="./index.html" class="logo">VALOSHOP</a>
+        <nav class="catalog-nav" aria-label="Main Navigation">
+            <ul class="nav-links">
+                <li><a href="./index.html">Home</a></li>
+                <li><a href="./catalog.html">Catalogue</a></li>
+                <li><a href="./redeem.html">Redeem</a></li>
+                <li><a href="./team.html">Team</a></li>
+            </ul>
+            <div class="nav-actions">
+                <button class="theme-toggle" id="theme-toggle" type="button">🌙</button>
+                <ul class="nav-auth" id="loggedout-auth">
+                    <li><a href="./login.html" class="btn-login">Log In</a></li>
+                    <li><a href="./register.html" class="btn-signup">Sign Up</a></li>
+                </ul>
+                <ul class="nav-auth" id="loggedin-auth">
+                    <li><button class="btn-logout" id="logoutBtn">Log Out</button></li>
+                </ul>
+            </div>
+        </nav>
+    </header>
+<!-- Regex pattern and built in type both are needed since both username and passwo rd will be stored in sessionStorage()
+we have specialized pattern identical to valorants format such as the name and password pattern -->
+    <main id="register-page">
+    <h1 id="register-h1">Account Registration</h1> 
+    <!-- this is the progress bar and the progress images steps -->
+    <img id="progress-bar" src="./assets/images/login/progressbar1.svg" alt="progress bar step 1">
+    <div id="progress-track" class="progress-track" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="33">
+    <div id="progress-fill" class="progress-fill"></div>
+    </div>
+    <div id="form-wrapper">
+    <form id="registerForm" autocomplete="off">
+    <h2>Riot Account</h2>
+    <div class="step active" id="step1">
+        <h3>Email Address</h3>
+        <label for="email">Email:</label>
+        <!-- requires the user to use @ for email validation to consider it valid can easily be faked since no regex but shows how html already has some built in authentication -->
+        <input 
+            type="email" 
+            id="email"
+            name="email"
+            placeholder="example@gmail.com"
+            required>
+            <span class="error-text" id="email-error" aria-live="polite"></span>
+        <br>
+        <div class="button-group">
+        <button id="first-next" class="Next-Button" type="button">Next</button>
+    </div>
+    <hr id="divider">
+    <h3 id="or">Or</h3>
+    <div class="or-option">
+    <a href="./login.html">
+        <img src="./assets/images/login/key.png" alt="login">
+        <span>Login</span>
+    </a>
+    </div>
+</div>
+    <div class="step" id="step2">
+        <h3>Riot Account Binding</h3>
+        <label for="username">Username:</label>
+        <!-- specialized regex patern to follow the format of valorants Name#Tag with name minimum 3  char to 16 as max, have # as divider and have 3 to 5 digits after that  -->
+        <input 
+            type="text" 
+            id="username"
+            name="username"
+            placeholder="Name#Tag"
+            pattern="[A-Za-z0-9]{3,16}#[0-9]{3,5}"
+            required>
+            <span class="error-text" id="username-error" aria-live="polite"></span>
+            <br>
+                <!-- specialized regex patern to follow the format of valorants password with name minimum 8 char with at least 1  -->
+        <label for="password">Password:</label>
+        <div id="password-holder"><input 
+            type="password" 
+            id="password"
+            name="password"
+            placeholder="Password"
+            pattern="(?=.*[A-Za-z])(?=.*([0-9]|[!@#$%^&*])).{8,}"
+            required>
+            <img id="eyes" src="./assets/images/login/eye-close.png" alt="closed eye icon">
+            </div>
+            <span class="error-text" id="password-error" aria-live="polite"></span>
+        <br>
+        <div class="button-group">
+        <button class="Back-Button" type="button">Back</button>
+        <button class="Next-Button" type="button">Next</button>
+        </div>
+    </div>
+    <!-- only required as validation for these radio buttons -->
+    <div class="step" id="step3">
+        <h3>Payment Method</h3>
+        <p>Select your payment method:</p>
+
+        <input type="radio" id="DuitNowQR" name="payment" value="DuitNowQR" required>
+        <label for="DuitNowQR">DuitNow QR</label><br>
+        <!-- standardized container class wrapper for payment logo consistency -->
+        <div class="payment-logo-wrapper">
+            <img src="./assets/images/login/duitnowlogo.jpg" alt="duit now logo">
+        </div>
+
+        <input type="radio" id="TNG" name="payment" value="TNG">
+        <label for="TNG">Touch 'n Go</label><br>
+        <!-- standardized container class wrapper for payment logo consistency -->
+        <div class="payment-logo-wrapper">
+            <img src="./assets/images/login/tng.png" alt="touch 'n go logo">
+        </div>
+
+        <input type="radio" id="FPX" name="payment" value="FPX">
+        <label for="FPX">FPX</label><br>
+        <!-- standardized container class wrapper for payment logo consistency -->
+        <div class="payment-logo-wrapper">
+            <img src="./assets/images/login/FPX-Logo.jpg" alt="FPX-Logo">
+        </div>
+
+        <input type="radio" id="Card" name="payment" value="Card">
+        <label for="Card">Card</label><br>
+        <!-- standardized container class wrapper for payment logo consistency -->
+        <div class="payment-logo-wrapper">
+            <img src="./assets/images/login/card.jpg" alt="card logo">
+        </div>
+        <br>
+        <div class="button-group">
+        <button class="Back-Button" type="button">Back</button>
+        <button id="submit-register" type="submit">Register</button>
+    </div>
+</div>
+</form>
+</main>
+    <!-- standard footer included in all the pages as it claims these are all for education purpose only with semantic usagee of strong for SEO-->
+    <footer class="site-footer">
+        <div class="footer-disclaimer">
+            <p>This is a student project made for academic purposes only. Everything on this site is <strong>fake and not real</strong> it is <strong>not affiliated with or endorsed by Riot Games</strong>.</p>
+            <p>Please <strong>do not enter any real personal information</strong> (real names, real emails, real passwords, etc.). Any data you submit is stored locally in your browser only and is not sent anywhere.</p>
+            <p>However we are <strong>not responsible</strong> for any data you choose to enter or any consequences of using this demo site.</p>
+            <p class="footer-copy">&copy; 2026 Student Project For educational use only.</p>
+        </div>
+    </footer>
+</body>
+</html>

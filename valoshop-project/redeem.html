@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Valoshop - VIP Redemption</title>
+    <!-- Uniform application style rules sheets -->
+    <link rel="stylesheet" href="./css/global.css">
+    <link rel="stylesheet" href="./css/redeem.css">
+</head>
+<body>
+
+    <!-- Unified Navbar Matrix -->
+    <header class="site-header catalog-header">
+        <a href="./index.html" class="logo">VALOSHOP</a>
+        <nav class="catalog-nav" aria-label="Main Navigation">
+            <ul class="nav-links">
+                <li><a href="./index.html">Home</a></li>
+                <li><a href="./catalog.html">Catalogue</a></li>
+                <li><a href="./redeem.html" class="active">Redeem</a></li>
+                <li><a href="./team.html">Team</a></li>
+            </ul>
+            <div class="nav-actions">
+                <button class="theme-toggle" id="theme-toggle" type="button">🌙</button>
+                <ul class="nav-auth" id="loggedout-auth">
+                    <li><a href="./login.html" class="btn-login">Log In</a></li>
+                    <li><a href="./register.html" class="btn-signup">Sign Up</a></li>
+                </ul>
+                <ul class="nav-auth" id="loggedin-auth">
+                    <li><button class="btn-logout" id="logoutBtn">Log Out</button></li>
+                </ul>
+            </div>
+        </nav>
+    </header>
+
+    <main class="catalog-container">
+        
+        <!-- VIP Voucher Redemption Section View -->
+        <section class="redeem-hero-section">
+            <div class="luxury-intro">
+                <h1>Unlock Your Arsenal</h1>
+                <p>Enter your cryptographic voucher key below to authenticate and bind the premium asset to your Riot ID.</p>
+            </div>
+
+            <!-- voucher redemption form - validation happens in redeem.js, this is just the markup-->
+            <div class="glass-panel redeem-card-wrapper">
+                <form id="voucher-form" class="voucher-input-group">
+                    <input 
+                        type="text" 
+                        id="voucher-input" 
+                        placeholder="ENTER VOUCHER KEY" 
+                        autocomplete="off" 
+                        required
+                    />
+                    <button type="submit" class="btn-luxury-action">Authenticate</button>
+                </form>
+
+                <div id="status-message" class="status-box hidden"></div>
+            </div>
+        </section>
+
+        <!-- Redemption Result Pop-Up Modal Layout Frame -->
+        <div id="redemption-modal" class="modal-overlay">
+            <div class="modal-card luxury-modal">
+                <button class="close-modal-btn" id="close-redeem-modal" aria-label="Close modal">&times;</button>
+                <div class="glow-orb"></div>
+                <div class="success-icon luxury-icon">&#10022;</div>
+                <h2>Authentication Successful</h2>
+                <p class="modal-subtitle">Certificate of Authenticity Verified</p>
+
+                <div class="redeemed-skin-card glass-panel">
+                    <div class="redeemed-img-frame">
+                        <img id="redeemed-skin-img" src="" alt="Claimed Skin Preview">
+                    </div>
+                    <h3 id="redeemed-skin-title" class="gold-text">Skin Name</h3>
+                    <p class="claim-confirm-txt" id="claim-toast-txt"></p>
+                </div>
+
+                <button class="btn-luxury-outline" id="confirm-claim-btn">Acknowledge</button>
+            </div>
+        </div>
+
+        <div class="luxury-divider"></div>
+
+        <!-- Community Feedback Section Row Layout -->
+        <section class="community-section">
+            <div class="luxury-intro">
+                <h2>Elite Feedback</h2>
+                <p>Testimonials from our verified collectors and radiant-tier clients.</p>
+            </div>
+
+            <!-- review form on the left , live feed on the right - feed gets built dynamically in JS-->
+            <div class="community-grid">
+                <!-- Review Input Form Box -->
+                <div class="glass-panel review-form-card">
+                    <h3>Submit Testimonial</h3>
+                    <form id="review-form">
+                        <div class="form-group luxury-input-group">
+                            <label for="reviewer-name">Riot ID</label>
+                            <input type="text" id="reviewer-name" placeholder="e.g., Jett#SEA" required>
+                        </div>
+
+                        <div class="form-group luxury-input-group">
+                            <label for="reviewer-rating">Acquisition Experience</label>
+                            <select id="reviewer-rating" required>
+                                <option value="5">★★★★★ - Flawless</option>
+                                <option value="4">★★★★☆ - Exceptional</option>
+                                <option value="3">★★★☆☆ - Standard</option>
+                                <option value="2">★★☆☆☆ - Subpar</option>
+                                <option value="1">★☆☆☆☆ - Unacceptable</option>
+                            </select>
+                        </div>
+
+                        <div class="form-group luxury-input-group">
+                            <label for="reviewer-comment">Remarks</label>
+                            <textarea id="reviewer-comment" rows="4" placeholder="Detail your acquisition experience..." required></textarea>
+                        </div>
+
+                        <button type="submit" class="btn-luxury-outline full-width">Publish Record</button>
+                    </form>
+                </div>
+
+                <!-- Scrollable Review Feed Container Layout -->
+                <div class="review-feed-wrapper">
+                    <h3 class="feed-title">Recent Acquisitions</h3>
+                    <div id="review-feed-container" class="review-feed-list">
+                        <!-- Dynamic items append here via JS -->
+                    </div>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- Unified Footer Layout Component Elements -->
+    <footer class="site-footer">
+        <div class="footer-disclaimer">
+            <p>This is a student project made for academic purposes only. Everything on this site is <strong>fake and not real</strong> it is <strong>not affiliated with or endorsed by Riot Games</strong>.</p>
+            <p>Please <strong>do not enter any real personal information</strong> (real names, real emails, real passwords, etc.). Any data you submit is stored locally in your browser only and is not sent anywhere.</p>
+            <p>However we are <strong>not responsible</strong> for any data you choose to enter or any consequences of using this demo site.</p>
+            <p class="footer-copy">&copy; 2026 Student Project For educational use only.</p>
+        </div>
+    </footer>
+
+    <!-- CHANGE: Linked the global script correctly and removed the problematic catalog.js reference link -->
+    <script src="./js/global.js"></script>
+    <script src="./js/redeem.js"></script>
+</body>
+</html>

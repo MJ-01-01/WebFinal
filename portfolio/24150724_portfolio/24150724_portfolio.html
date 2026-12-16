@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Tee Ten Long | Portfolio</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/24150724_portfolio.css">
+<!-- separate print stylesheet so the page looks like an actual CV when printed/saved as PDF -->
+<link rel="stylesheet" href="css/24150724_print.css" media="print">
+</head>
+<body>
+<!-- lets keyboard/screen reader users jump straight past the navbar -->
+<a class="skip-link" href="#main-content">Skip to main content</a>
+<main id="tenlong-page">
+
+<!-- NAVBAR -->
+<header class="navbar">
+  <div class="container navbar-row">
+    <!-- this page lives under the group's Valoshop site, so the badge links back to that -->
+    <div class="logo"><a href="../../valoshop-project/index.html" class="brand-badge">VALOSHOP</a></div>
+    <nav class="nav-links" aria-label="Primary navigation">
+      <a href="#home">Home</a>
+      <a href="#about">About</a>
+      <a href="#highlight">Highlight</a>
+      <a href="#portfolio">Portfolio</a>
+    </nav>
+    <a href="#contact" class="btn btn-primary nav-cta">Let's Talk</a>
+  </div>
+</header>
+
+<div id="main-content">
+
+<!-- PROFILE CARD -->
+<!-- doubles as the "hero" section, intro + photo + simulated CV download all in one card -->
+<section class="hero" id="home">
+  <div class="container">
+    <div class="card profile-card">
+      <div class="profile-photo-wrap">
+        <img class="profile-photo" src="images/profile.jpg" alt="Portrait photo of Tee Ten Long">
+      </div>
+      <div class="profile-text">
+        <p class="hero-label">Passionate about Cyber Security</p>
+        <h1>Tee Ten Long</h1>
+        <p class="student-id">Student ID: 24150724</p>
+        <p>I'm an IT student who likes figuring out how systems are put together &mdash; and how they can be kept safe. I'm currently building up my foundations across programming, web development, and security basics, one project at a time.</p>
+        <!-- no real CV file yet, so this just prints the page instead (see 24150724_portfolio.js) -->
+        <button id="cvBtn" class="btn btn-outline" type="button">
+          <span aria-hidden="true">&#8681;</span> Download Curriculum Vitae
+        </button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- EDUCATION + SKILLS -->
+<!-- two cards side by side on desktop, stacks on mobile (see .details-row in the CSS) -->
+<section class="about" id="about">
+  <div class="container details-row">
+
+    <div class="card">
+      <p class="section-label">Education</p>
+      <!-- newest first, so people see where I'm at right now before scrolling down -->
+      <div class="timeline">
+        <div class="timeline-item">
+          <h4>2026 &ndash; Present</h4>
+          <p class="timeline-place">BSc (Hons) Information Technology (Computer Networking and Security) &middot; Sunway University</p>
+          <p>Currently studying at Sunway University, with a growing focus on cyber security alongside core programming and web development coursework.</p>
+        </div>
+        <div class="timeline-item">
+          <h4>2024 &ndash; 2025</h4>
+          <p class="timeline-place">Foundation in Arts &middot; Sunway College</p>
+          <p>Completed the Foundation in Arts programme, building a broad academic base ahead of degree studies.</p>
+        </div>
+        <div class="timeline-item">
+          <h4>2016 &ndash; 2020</h4>
+          <p class="timeline-place">SMJK Kwang Hua</p>
+          <p>Completed secondary school and sat for the SPM examination.</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="card">
+      <p class="section-label">Technical Skills</p>
+      <!-- bars are CSS-only (widths set by the lvl-medium / lvl-medium-low classes),
+           role="img" + aria-label so screen readers get the level as text, not just a bar -->
+      <div class="skills">
+        <div class="skill-row">
+          <div class="skill-head"><span>Python</span><span class="skill-level">Medium</span></div>
+          <div class="skill-track"><span class="skill-fill lvl-medium" role="img" aria-label="Python proficiency: medium"></span></div>
+        </div>
+        <div class="skill-row">
+          <div class="skill-head"><span>Java</span><span class="skill-level">Medium</span></div>
+          <div class="skill-track"><span class="skill-fill lvl-medium" role="img" aria-label="Java proficiency: medium"></span></div>
+        </div>
+        <div class="skill-row">
+          <div class="skill-head"><span>HTML</span><span class="skill-level">Medium-Low</span></div>
+          <div class="skill-track"><span class="skill-fill lvl-medium-low" role="img" aria-label="HTML proficiency: medium-low"></span></div>
+        </div>
+        <div class="skill-row">
+          <div class="skill-head"><span>CSS</span><span class="skill-level">Medium-Low</span></div>
+          <div class="skill-track"><span class="skill-fill lvl-medium-low" role="img" aria-label="CSS proficiency: medium-low"></span></div>
+        </div>
+        <div class="skill-row">
+          <div class="skill-head"><span>JavaScript</span><span class="skill-level">Medium-Low</span></div>
+          <div class="skill-track"><span class="skill-fill lvl-medium-low" role="img" aria-label="JavaScript proficiency: medium-low"></span></div>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- FEATURED PROJECT HIGHLIGHT -->
+<!-- calling out the redeem.html work specifically since it's my main individual contribution to the group site -->
+<section class="highlight" id="highlight">
+  <div class="container">
+    <div class="card highlight-card">
+      <p class="section-label">Featured Project Highlight</p>
+      <p class="highlight-eyebrow">Valoshop Web Application</p>
+      <h2>VIP Voucher Redemption &amp; Review Module</h2>
+      <p>As part of my group's Valoshop web assignment, I owned the redemption and verification page (<code>redeem.html</code>). I built the voucher code validation logic in pure JavaScript, wired up a success confirmation flow, and added a dynamic review module where visitors submit a star rating and text feedback that appears on the page instantly, no reload required.</p>
+      <div class="tag-row">
+        <span class="pill">Vanilla JavaScript</span>
+        <span class="pill">CSS Grid &amp; Flexbox</span>
+        <span class="pill">DOM Manipulation</span>
+        <span class="pill">Form Validation</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PROJECTS -->
+<!-- auto-fit grid so this still looks fine with just 2 cards instead of leaving a gap for a missing 3rd -->
+<section class="portfolio" id="portfolio">
+  <div class="container">
+    <p class="section-label">My Projects</p>
+    <h2>A few things I've built<br>while studying</h2>
+
+    <div class="catalog-grid">
+
+      <div class="project-card">
+        <div class="project"><img src="images/project-moovo-cinema.png" alt="Wireframe screens for the Moovo Cinema GUI application"></div>
+        <div class="info">
+          <span class="tag">Java &middot; GUI</span>
+          <h4>Moovo Cinema</h4>
+          <p>A cinema booking application built with Java during my Foundation in Arts, Sem 2. I led the team and worked on the GUI, covering the sign in/sign up flow, phone verification, and account setup screens.</p>
+        </div>
+      </div>
+
+      <div class="project-card">
+        <div class="project"><img src="images/project-enrollment-system.png" alt="Flowchart and code for the enrol_course function in the Subject Enrollment System"></div>
+        <div class="info">
+          <span class="tag">Python &middot; CLI</span>
+          <h4>Subject Enrollment System</h4>
+          <p>A command-line subject enrolment system built in Python during Year 1, Sem 2 of my degree. As Enrollment Manager, I was in charge of the course enrollment and withdrawal logic &mdash; validating student and course IDs, checking seat availability, and updating records.</p>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section class="resume" id="contact">
+  <div class="container">
+    <p class="section-label">Get in touch</p>
+    <h2>Let's Work Together</h2>
+    <p>Interested in collaborating or want to know more about my work? Reach out any time.</p>
+    <!-- mailto + external github link, no form here since this is a static page -->
+    <div class="contact-links">
+      <a class="contact-link" href="mailto:24150724@imail.sunway.edu.my">
+        <span aria-hidden="true">&#9993;</span> 24150724@imail.sunway.edu.my
+      </a>
+      <a class="contact-link" href="https://github.com/ttenlong" target="_blank" rel="noopener">
+        <span aria-hidden="true">&#9679;</span> github.com/ttenlong
+      </a>
+    </div>
+  </div>
+</section>
+
+</div>
+
+<footer>
+  <div class="container">&copy; 2026 Tee Ten Long &mdash; Passionate Cyber Security. All rights reserved.</div>
+</footer>
+</main>
+<script src="js/24150724_portfolio.js"></script>
+</body>
+</html>

@@ -1,0 +1,74 @@
+/* print.css only applies when printing */
+/* basically strips all the design of my portfolio turning it into a normal black and white cv */
+
+/* Hide anything that doesn't belong on a printed CV */
+#miguel-page .navbar,
+#miguel-page .hero,
+#miguel-page .portfolio,
+#miguel-page .resume,
+#miguel-page footer,
+#miguel-page .btn {
+  display: none !important;
+}
+
+/* Reset colors for ink-friendly printing */
+#miguel-page {
+  background: #fff !important;
+  color: #000 !important;
+  font-size: 11pt;
+  line-height: 1.4;
+}
+
+#miguel-page .container {
+  max-width: 100%;
+  padding: 0;
+}
+
+/* Kill decorative backgrounds/borders/shadows */
+#miguel-page .about-figure,
+#miguel-page .cert-card,
+#miguel-page .project-card {
+  border: none;
+  box-shadow: none;
+  transform: none !important;
+}
+
+/* About: stack image above text on print */
+#miguel-page .about { padding: 0 0 1.5rem; }
+#miguel-page .about-row {
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 1rem;
+}
+#miguel-page .about-figure {
+  max-width: 6rem;
+  aspect-ratio: 1 / 1;
+  margin: 0;
+}
+
+#miguel-page .skill-fill {
+  background: #000 !important;
+  -webkit-print-color-adjust: exact;
+  print-color-adjust: exact;
+}
+
+/* Education: remove the vertical line and dots */
+#miguel-page .education { padding: 0; }
+#miguel-page .timeline {
+  border-left: none;
+  padding-left: 0;
+}
+#miguel-page .timeline-item::before {
+  display: none;
+}
+
+#miguel-page .timeline-item,
+#miguel-page .cert-card {
+  break-inside: avoid;
+  page-break-inside: avoid;
+}
+
+#miguel-page .certs-row { gap: 0.75rem; }
+
+/* Force link text to show as plain text, not styled */
+#miguel-page a { color: #000; text-decoration: none; }

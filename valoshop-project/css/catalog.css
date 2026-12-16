@@ -1,0 +1,337 @@
+/* Catalog layout CSS */
+.catalog-intro {
+    text-align: center;
+    margin-bottom: 40px;
+}
+
+.catalog-intro h1 {
+    font-size: 2.5rem;
+    font-weight: 700;
+    margin-bottom: 10px;
+}
+
+.catalog-intro p {
+    color: var(--valo-muted);
+}
+
+/* mobile-first styles */
+.controls-wrapper {
+    background-color: var(--valo-card);
+    border: 1px solid var(--valo-border);
+    border-radius: 8px;
+    padding: 20px;
+    margin-bottom: 30px;
+    display: flex;
+    flex-direction: column; /* alignment for main elements and sub-tiers */
+    gap: 15px;
+    width: 100%;
+    box-sizing: border-box;
+}
+
+/* Primary block wrapper for the initial row control */
+.controls-main-row {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+    align-items: stretch;
+    width: 100%;
+    box-sizing: border-box;
+}
+
+.search-box {
+    width: 100%;
+}
+
+.search-box input {
+    width: 100%;
+    background-color: var(--valo-dark);
+    border: 1px solid var(--valo-border);
+    color: var(--valo-white);
+    padding: 12px 16px;
+    border-radius: 4px;
+    font-size: 0.95rem;
+    outline: none;
+    transition: border-color 0.3s ease;
+}
+
+.search-box input:focus {
+    border-color: var(--valo-red);
+}
+
+/* Clean uniform horizontal primary filter alignments */
+.filter-group {
+    display: flex;
+    gap: 10px;
+    flex-wrap: nowrap; 
+    justify-content: flex-start;
+    overflow-x: auto; 
+    padding-bottom: 5px; 
+    width: 100%;
+    max-width: 100%;
+    box-sizing: border-box;
+    -webkit-overflow-scrolling: touch;
+}
+
+.filter-group::-webkit-scrollbar {
+    display: none;
+}
+
+.filter-btn {
+    background-color: var(--valo-dark);
+    border: 1px solid var(--valo-border);
+    color: var(--valo-white);
+    padding: 10px 20px;
+    border-radius: 4px;
+    cursor: pointer;
+    font-weight: 600;
+    font-size: 0.9rem;
+    white-space: nowrap;
+    transition: all 0.3s ease;
+}
+
+.filter-btn:hover,
+.filter-btn.active {
+    background-color: var(--valo-red);
+    border-color: var(--valo-red);
+    color: #ffffff;
+}
+
+/* Sort Dropdown container */
+.sort-box {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    white-space: nowrap;
+    flex-wrap: wrap;
+}
+
+.sort-box select {
+    background-color: var(--valo-dark);
+    border: 1px solid var(--valo-border);
+    color: var(--valo-white);
+    padding: 10px 15px;
+    border-radius: 4px;
+    cursor: pointer;
+    outline: none;
+}
+
+/* Secondary Tier Track Layout */
+.subcategory-filter-row {
+    display: flex;
+    gap: 8px;
+    flex-wrap: nowrap;
+    justify-content: flex-start;
+    overflow-x: auto;
+    padding: 15px 0 5px 0;
+    border-top: 1px dashed var(--valo-border); /* Dashboard element */
+    width: 100%;
+    max-width: 100%;
+    box-sizing: border-box;
+    -webkit-overflow-scrolling: touch;
+}
+
+.subcategory-filter-row::-webkit-scrollbar {
+    display: none;
+}
+
+/* Styles to show tier branch hierarchy */
+.subcategory-filter-row .filter-btn {
+    background-color: transparent;
+    border: 1px solid var(--valo-border);
+    color: var(--valo-muted);
+    padding: 6px 14px;
+    font-size: 0.85rem;
+}
+
+.subcategory-filter-row .filter-btn:hover,
+.subcategory-filter-row .filter-btn.active {
+    border-color: var(--valo-white);
+    color: var(--valo-white);
+    background-color: rgba(255, 255, 255, 0.05);
+}
+
+body.light-theme .subcategory-filter-row .filter-btn:hover,
+body.light-theme .subcategory-filter-row .filter-btn.active {
+    background-color: rgba(0, 0, 0, 0.05);
+}
+
+/* Catalog Matrix */
+.grid-layout {
+    display: grid;
+    grid-template-columns: 1fr; /* default single column for mobile */
+    gap: 25px;
+    width: 100%;
+    box-sizing: border-box;
+}
+
+.weapon-card {
+    background-color: var(--valo-card);
+    border: 1px solid var(--valo-border);
+    border-radius: 8px;
+    padding: 20px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    transition: border-color 0.3s ease;
+    width: 100%;
+    box-sizing: border-box;
+}
+
+.weapon-card:hover {
+    border-color: var(--valo-red);
+}
+
+body.light-theme .weapon-card:hover {
+    background-color: rgba(0, 0, 0, 0.02);
+}
+
+.weapon-info-block h3 {
+    font-size: 1.2rem;
+    font-weight: 700;
+    margin-bottom: 5px;
+}
+
+.purchase-action-btn {
+    width: 100%;
+    background: linear-gradient(135deg, var(--valo-red), #d83a4d);
+    border: 2px solid var(--valo-red);
+    color: #ffffff;
+    padding: 12px 0;
+    border-radius: 4px;
+    font-weight: 700;
+    cursor: pointer;
+    box-shadow: 0 8px 20px rgba(255, 70, 85, 0.25);
+    transition: transform 0.2s ease, background-color 0.3s ease, color 0.3s ease;
+}
+
+.purchase-action-btn:hover {
+    transform: translateY(-2px);
+    background: var(--valo-white);
+    color: var(--valo-red);
+    border-color: var(--valo-white);
+}
+
+.modal-card {
+    background-color: var(--valo-card);
+    border: 2px solid var(--valo-border);
+    border-radius: 12px;
+    width: 90%;
+    max-width: 480px;
+    padding: 40px 30px;
+    position: relative;
+    text-align: center;
+}
+
+.close-modal-btn {
+    position: absolute;
+    top: 15px;
+    right: 20px;
+    background: none;
+    border: none;
+    color: var(--valo-muted);
+    font-size: 2rem;
+    cursor: pointer;
+    transition: color 0.3s ease;
+}
+
+.close-modal-btn:hover {
+    color: var(--valo-red);
+}
+
+.success-icon {
+    width: 60px;
+    height: 60px;
+    background-color: rgba(74, 222, 128, 0.1);
+    color: #4ade80;
+    font-size: 2rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 50%;
+    margin: 0 auto 20px auto;
+}
+
+.modal-subtitle {
+    color: var(--valo-muted);
+    font-size: 0.9rem;
+    margin: 10px 0 20px 0;
+}
+
+.skin-highlight-preview {
+    background-color: var(--valo-dark);
+    padding: 12px;
+    border-radius: 6px;
+    border: 1px dashed var(--valo-border);
+    margin-bottom: 20px;
+}
+
+#modal-skin-name {
+    font-weight: 700;
+    color: var(--valo-red);
+}
+
+.voucher-display-container {
+    background-color: var(--valo-dark);
+    border: 1px solid var(--valo-border);
+    border-radius: 6px;
+    display: flex;
+    overflow: hidden;
+    margin-bottom: 10px;
+}
+
+#voucher-code-text {
+    flex: 1;
+    padding: 14px;
+    font-family: monospace;
+    font-weight: bold;
+    letter-spacing: 1px;
+    color: #4ade80;
+}
+
+/* Interactive card transitions */
+#copy-voucher-btn {
+    background-color: var(--valo-white);
+    border: none;
+    color: #0f1115;
+    padding: 0 20px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+#copy-voucher-btn:hover {
+    background-color: var(--valo-red);
+    color: #ffffff;
+}
+
+.copy-toast {
+    color: #4ade80;
+    font-size: 0.85rem;
+    height: 20px;
+    margin-top: 5px;
+}
+
+.redeem-shortcut-wrapper {
+    width: 100%;
+}
+
+.go-redeem-btn {
+    display: block;
+    width: 100%;
+    background-color: transparent;
+    border: 2px solid #4ade80;
+    color: #4ade80;
+    padding: 12px 0;
+    border-radius: 4px;
+    font-weight: 700;
+    text-decoration: none;
+    font-size: 0.95rem;
+    transition: all 0.3s ease;
+}
+
+.go-redeem-btn:hover {
+    background-color: #4ade80;
+    color: #0f1115;
+    box-shadow: 0 4px 12px rgba(74, 222, 128, 0.2);
+}

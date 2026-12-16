@@ -1,0 +1,367 @@
+/* Redeem-specific Theme Overrides - Linked to Global System Variables */
+
+/* Set values inside our common page system blueprint variable slots */
+:root {
+    /* these are the "luxury" theme colours just for the redeem page - seperate from global.css so I could keep this page's gold/glass look independant */
+    --lux-panel: rgba(20, 20, 24, 0.65);
+    --lux-gold: #d4af37;
+    --lux-gold-dim: rgba(212, 175, 55, 0.2);
+    --lux-border: rgba(255, 255, 255, 0.08);
+}
+
+/* Sync with light theme modifications matching global.css rules */
+body.light-theme {
+    --lux-panel: rgba(255, 255, 255, 0.8);
+    --lux-gold: #aa8623;
+    --lux-gold-dim: rgba(170, 134, 35, 0.18);
+    --lux-border: rgba(18, 21, 32, 0.12);
+}
+
+.catalog-container {
+    max-width: 1200px;
+    margin: 40px auto;
+    padding: 0 20px;
+}
+
+.gold-text { 
+    color: var(--lux-gold); 
+}
+
+.luxury-intro {
+    text-align: center;
+    margin-bottom: 40px;
+}
+
+.luxury-intro h1, .luxury-intro h2 {
+    font-weight: 700;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    font-size: 2.2rem;
+    margin-bottom: 10px;
+    color: var(--lux-gold);
+}
+
+.luxury-intro p {
+    color: var(--valo-muted);
+    font-size: 0.95rem;
+}
+
+/* frosted glass effect for the voucher code + review form - this is what gives the blurred see-through look */
+.glass-panel {
+    background: var(--lux-panel);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    border: 1px solid var(--lux-border);
+    border-radius: 12px;
+    box-shadow: 0 15px 35px rgba(0, 0, 0, 0.3);
+}
+
+.redeem-hero-section {
+    max-width: 700px;
+    margin: 0 auto 60px auto;
+}
+
+.redeem-card-wrapper {
+    padding: 40px;
+}
+
+.voucher-input-group {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    width: 100%;
+    box-sizing: border-box;
+}
+
+.voucher-input-group input {
+    flex: 1;
+    background: var(--valo-dark);
+    border: 1px solid var(--lux-border);
+    color: var(--lux-gold);
+    padding: 18px 20px;
+    border-radius: 6px;
+    font-size: 0.95rem;
+    letter-spacing: 1px;
+    font-weight: 600;
+    text-align: center;
+    outline: none;
+    transition: all 0.3s ease;
+}
+
+.voucher-input-group input::placeholder {
+    color: var(--valo-muted);
+    font-weight: 400;
+}
+
+.voucher-input-group input:focus {
+    border-color: var(--lux-gold);
+    box-shadow: 0 0 15px var(--lux-gold-dim);
+}
+
+/* Luxury Card Button Selectors */
+.btn-luxury-action {
+    background: linear-gradient(135deg, #d4af37, #aa8623);
+    color: #0f1115;
+    border: none;
+    padding: 0 35px;
+    font-weight: 700;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    border-radius: 6px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+.btn-luxury-action:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 8px 25px rgba(212, 175, 55, 0.4);
+}
+
+.btn-luxury-outline {
+    background: transparent;
+    border: 1px solid var(--lux-gold);
+    color: var(--lux-gold);
+    padding: 14px 0;
+    font-weight: 600;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    border-radius: 6px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+.btn-luxury-outline:hover {
+    background: var(--lux-gold);
+    color: #0f1115;
+}
+
+.btn-luxury-outline.full-width {
+    width: 100%;
+}
+
+.status-box {
+    margin-top: 20px;
+    padding: 16px;
+    border-radius: 6px;
+    font-size: 0.9rem;
+    font-weight: 500;
+    text-align: center;
+    animation: fadeIn 0.4s ease;
+}
+
+.status-box.processing {
+    border: 1px solid var(--lux-gold);
+    color: var(--lux-gold);
+    background: var(--lux-gold-dim);
+}
+
+.status-box.error {
+    border: 1px solid var(--valo-red);
+    color: var(--valo-red);
+    background: rgba(255, 70, 85, 0.1);
+}
+
+.hidden {
+    display: none !important;
+}
+
+/* Modal Overlay Area Configurations */
+.modal-overlay {
+    position: fixed;
+    top: 0; 
+    left: 0; 
+    width: 100%; 
+    height: 100%;
+    background-color: rgba(0, 0, 0, 0.85);
+    backdrop-filter: blur(8px);
+    display: none; 
+    align-items: center;
+    justify-content: center;
+    z-index: 1000;
+}
+
+.modal-overlay.open-modal {
+    display: flex !important;
+}
+
+/* Modal Overlay Area Configurations */
+.luxury-modal {
+    background: var(--valo-card);
+    border: 1px solid var(--lux-gold);
+    box-shadow: 0 20px 50px rgba(0,0,0,0.5);
+    padding: 40px;
+    border-radius: 16px;
+    max-width: 500px;
+    width: 90%;
+    position: relative;
+    overflow: hidden;
+    text-align: center;
+}
+
+.glow-orb {
+    position: absolute;
+    top: -50px; left: 50%;
+    transform: translateX(-50%);
+    width: 200px; height: 100px;
+    background: var(--lux-gold);
+    filter: blur(80px);
+    opacity: 0.2;
+    pointer-events: none;
+}
+
+.luxury-icon {
+    font-size: 2.5rem;
+    color: var(--lux-gold);
+    margin-bottom: 10px;
+}
+
+.luxury-modal h2 { 
+    font-weight: 700; 
+}
+
+.modal-subtitle { 
+    color: var(--valo-muted); 
+    font-size: 0.85rem; 
+    text-transform: uppercase; 
+    margin-bottom: 25px; 
+}
+
+.redeemed-skin-card { 
+    padding: 25px; 
+    margin-bottom: 25px; 
+}
+
+.redeemed-img-frame { 
+    height: 150px; 
+    display: flex; 
+    align-items: center; 
+    justify-content: center; 
+    margin-bottom: 15px; 
+}
+
+.redeemed-img-frame img { 
+    max-width: 100%; 
+    max-height: 100%; 
+}
+
+.claim-confirm-txt { 
+    color: var(--valo-white); 
+    font-size: 0.85rem; 
+    margin-top: 10px; 
+    opacity: 0.7; 
+}
+
+.luxury-divider { 
+    width: 100%; 
+    height: 1px; 
+    background: linear-gradient(to right, transparent, var(--lux-gold), transparent); 
+    margin: 0 auto 60px auto; 
+}
+
+/* Testimonial Flex/Grid displays mapping items row */
+.community-grid { 
+    display: grid; 
+    grid-template-columns: 1fr; 
+    gap: 40px; 
+}
+
+.review-form-card { 
+    padding: 35px; 
+}
+
+.review-form-card h3, .feed-title {
+    font-weight: 700; 
+    font-size: 1.4rem; 
+    border-bottom: 1px solid var(--valo-border);
+    padding-bottom: 15px; 
+    margin-bottom: 25px;
+    color: var(--lux-gold);
+}
+
+.luxury-input-group label { 
+    display: block; 
+    font-size: 0.75rem; 
+    color: var(--valo-muted); 
+    margin-bottom: 8px; 
+    text-transform: uppercase; 
+}
+
+.luxury-input-group input, .luxury-input-group select, .luxury-input-group textarea {
+    width: 100%; 
+    background: var(--valo-dark); 
+    border: 1px solid var(--valo-border); 
+    color: var(--valo-white);
+    padding: 12px 16px; 
+    border-radius: 4px; 
+    outline: none; 
+    font-family: var(--font-stack); 
+    box-sizing: border-box; 
+    transition: border-color 0.3s ease;
+}
+
+.luxury-input-group input:focus, .luxury-input-group select:focus, .luxury-input-group textarea:focus { 
+    border-color: var(--lux-gold); 
+}
+
+.review-feed-list { 
+    max-height: 500px; 
+    overflow-y: auto; 
+    display: flex; 
+    flex-direction: column; 
+    gap: 20px; 
+    padding-right: 10px; 
+}
+
+.review-feed-list::-webkit-scrollbar { 
+    width: 4px; 
+}
+
+.review-feed-list::-webkit-scrollbar-thumb { 
+    background-color: var(--lux-gold); 
+    border-radius: 4px; 
+}
+
+.review-feed-card {
+    background: var(--valo-card);
+    border: 1px solid var(--valo-border); 
+    border-left: 3px solid var(--lux-gold);
+    border-radius: 6px; 
+    padding: 20px 25px; 
+    transition: transform 0.3s ease;
+}
+
+.review-feed-card:hover { 
+    transform: translateX(5px); 
+}
+
+.review-card-header { 
+    display: flex; 
+    justify-content: space-between; 
+    align-items: center; 
+    margin-bottom: 12px; 
+}
+
+.reviewer-tag { 
+    font-weight: 600; 
+    font-size: 0.9rem; 
+}
+
+.review-stars { 
+    color: var(--lux-gold); 
+    font-size: 0.9rem; 
+}
+
+.review-comment-body { 
+    color: var(--valo-muted); 
+    font-size: 0.9rem; 
+    line-height: 1.6; 
+}
+
+body.light-theme .review-feed-card:hover {
+    background-color: rgba(0, 0, 0, 0.02);
+}
+
+@keyframes fadeIn { 
+    from { opacity: 0; transform: translateY(-5px); } 
+    to { opacity: 1; transform: translateY(0); } 
+}

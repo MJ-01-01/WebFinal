@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Valoshop - Weapon Skin Catalogue</title>
+    <!-- The Order: Load the global team styles first, after that only loads catalog-specific layout overrides -->
+    <link rel="stylesheet" href="./css/global.css">
+    <link rel="stylesheet" href="./css/catalog.css">
+</head>
+<body>
+
+    <!-- Main Navigation Header Area shared across webpages -->
+    <header class="site-header catalog-header">
+        <a href="./index.html" class="logo">VALOSHOP</a>
+        <nav class="catalog-nav" aria-label="Main Navigation">
+            <!-- Navigation Bar -->
+            <ul class="nav-links">
+                <li><a href="./index.html">Home</a></li>
+                <li><a href="./catalog.html" class="active">Catalogue</a></li>
+                <li><a href="./redeem.html">Redeem</a></li>
+                <li><a href="./team.html">Team</a></li>
+            </ul>
+            <!-- Theme Toggle and User Authentication Action Blocks -->
+            <div class="nav-actions">
+                <!-- Theme toggle switch that links to our global script engine -->
+                <button class="theme-toggle" id="theme-toggle" type="button">🌙</button>
+                
+                <!-- Authentication status options for visitors who are logged out -->
+                <ul class="nav-auth" id="loggedout-auth">
+                    <li><a href="./login.html" class="btn-login">Log In</a></li>
+                    <li><a href="./register.html" class="btn-signup">Sign Up</a></li>
+                </ul>
+                <!-- Authentication status options for active users who are logged in -->
+                <ul class="nav-auth" id="loggedin-auth">
+                    <li><button class="btn-logout" id="logoutBtn">Log Out</button></li>
+                </ul>
+            </div>
+        </nav>
+    </header>
+
+    <!-- Main Content Container for the Catalogue Valoshop Layout -->
+    <main class="catalog-container">
+        <!-- Introduction Header and Business Objective -->
+        <section class="catalog-intro">
+            <h1>Weapon Skin Catalogue</h1>
+            <p>Get year-round flat 10% discounts on premium Valorant weapon skins. Skip the Night Market gamble instantly, guaranteed user satisfaction.</p>
+        </section>
+
+        <!-- Search, Filter, and Sort Controls Interface -->
+        <section class="controls-wrapper" aria-label="Catalogue Filtering Controls">
+            <!-- Top Master Flex Deck Row for Input Fields, Primary Categories, and Sorting Options -->
+            <div class="controls-main-row">
+                <!-- Search box container for text string filtering -->
+                <div class="search-box">
+                    <input type="text" id="skin-search" placeholder="Search skin name (e.g., Vandal)..." aria-label="Search weapon skins">
+                </div>
+
+                <!-- Main Filter Categories grouped cleanly into a single row -->
+                <div class="filter-group" id="category-filters">
+                    <button class="filter-btn active" id="filter-all">All Skins</button>
+                    <button class="filter-btn" id="filter-pistol">Pistols</button>
+                    <button class="filter-btn" id="filter-rifle">Rifles</button>
+                    <button class="filter-btn" id="filter-sniper">Snipers</button>
+                    <button class="filter-btn" id="filter-machinegun">Machine Guns</button>
+                    <button class="filter-btn" id="filter-melee">Melee</button>
+                </div>
+
+                <!-- Sorting Dropdown Options Menu block -->
+                <div class="sort-box">
+                    <label for="catalog-sort">Sort By:</label>
+                    <select id="catalog-sort">
+                        <option value="default">Featured</option>
+                        <option value="price-low">Price: Low to High</option>
+                        <option value="price-high">Price: High to Low</option>
+                        <option value="name-az">Name: A to Z</option>
+                        <option value="name-za">Name: Z to A</option>
+                    </select>
+                </div>
+            </div>
+
+            <!-- Subcategories weapon filter added via JavaScript loops -->
+            <div class="subcategory-filter-row" id="model-filters"></div>
+        </section>
+
+        <!-- Dynamic Grid Layout Container for Weapon Card Generation -->
+        <section id="catalog-grid" class="grid-layout" aria-live="polite">
+            <!-- Weapon items added without page reloads -->
+        </section>
+    </main>
+
+    <!-- Purchase Component containing generated voucher codes -->
+    <div id="purchase-modal" class="modal-overlay">
+        <div class="modal-card">
+            <button class="close-modal-btn" id="close-modal" aria-label="Close details modal">&times;</button>
+            <div class="modal-content">
+                <div class="success-icon">✓</div>
+                <h2>Voucher Generated Successfully!</h2>
+                <p class="modal-subtitle">Copy the digital code below and paste it into our redemption page to claim your skin asset.</p>
+                
+                <!-- Visual target block highlighting the selected weapon skin item name -->
+                <div class="skin-highlight-preview">
+                    <span id="modal-skin-name">Skin Name</span>
+                </div>
+
+                <!-- Copy to clipboard interface -->
+                <div class="voucher-display-container">
+                    <span id="voucher-code-text">VALO-XXXX-XXXX</span>
+                    <button id="copy-voucher-btn">Copy Code</button>
+                </div>
+
+                <!-- Redirect user to redeem page when copied voucher code to clipboard -->
+                <div class="redeem-shortcut-wrapper" id="redeem-shortcut-block" style="display: none; margin-top: 15px;">
+                    <a href="./redeem.html" class="go-redeem-btn">Proceed to Redeem Page &rarr;</a>
+                </div>
+
+                <p id="copy-toast-msg" class="copy-toast"></p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Academic Disclaimer and Project Copyright Footer Layout Component -->
+    <footer class="site-footer">
+        <div class="footer-disclaimer">
+            <p>This is a student project made for academic purposes only. Everything on this site is <strong>fake and not real</strong> it is <strong>not affiliated with or endorsed by Riot Games</strong>.</p>
+            <p>Please <strong>do not enter any real personal information</strong> (real names, real emails, real passwords, etc.). Any data you submit is stored locally in your browser only and is not sent anywhere.</p>
+            <p>However we are <strong>not responsible</strong> for any data you choose to enter or any consequences of using this demo site.</p>
+            <p class="footer-copy">&copy; 2026 Student Project For educational use only.</p>
+        </div>
+    </footer>
+
+    <!-- Scripts linked at the bottom -->
+    <script src="./js/global.js"></script>
+    <script src="./js/catalog.js"></script>
+</body>
+</html>

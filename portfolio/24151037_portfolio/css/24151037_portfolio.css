@@ -1,0 +1,859 @@
+/* CSS for Loke Hok Mun'sPortfolio Page (Modern Themed and Clean Dashboard Layout) */
+
+/* Root Color Variables (:root) */
+:root {
+    --bg-primary: #0b0f17;
+    --bg-secondary: #121824;
+    --bg-surface: #182030;
+    --accent-color: #6366f1; 
+    --accent-glow: rgba(99, 102, 241, 0.15);
+    --text-main: #f1f5f9;
+    --text-muted: #94a3b8;
+    --border-color: #1e293b;
+    --card-hover-border: #334155;
+    --font-stack: 'Segoe UI', system-ui, -apple-system, sans-serif;
+}
+
+/* Theme Toggle: Light Mode Overriding Default Dark Mode */
+body.light-theme {
+    --bg-primary: #f8fafc;
+    --bg-secondary: #ffffff;
+    --bg-surface: #f1f5f9;
+    --accent-color: #4f46e5;
+    --accent-glow: rgba(79, 70, 229, 0.08);
+    --text-main: #0f172a;
+    --text-muted: #64748b;
+    --border-color: #e2e8f0;
+    --card-hover-border: #cbd5e1;
+}
+
+/* Global Layout Resets */
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    background-color: var(--bg-primary);
+    color: var(--text-main);
+    font-family: var(--font-stack);
+    line-height: 1.6;
+    padding-bottom: 40px;
+    transition: background-color 0.4s ease, color 0.4s ease;
+}
+
+/* Header Navbar Styles */
+.portfolio-header {
+    background-color: var(--bg-secondary);
+    border-bottom: 1px solid var(--border-color);
+    padding: 15px 40px;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+}
+
+.portfolio-nav {
+    display: flex;
+    justify-content: flex-start;
+    align-items: center;
+    max-width: 1300px;
+    margin: 0 auto;
+}
+
+.back-btn {
+    color: var(--text-muted);
+    text-decoration: none;
+    font-weight: 600;
+    font-size: 0.9rem;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    transition: all 0.3s ease;
+}
+
+.back-btn:hover {
+    color: var(--accent-color);
+    transform: translateX(-3px);
+}
+
+/* CSS Grid Dashboard Layout Matrix */
+.portfolio-grid-container {
+    display: grid;
+    grid-template-columns: 320px 1fr;
+    gap: 30px;
+    max-width: 1340px;
+    margin: 40px auto;
+    padding: 0 20px;
+    opacity: 0;
+    animation: pageLoadEntrance 0.8s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+@keyframes pageLoadEntrance {
+    to { opacity: 1; }
+}
+
+/* Left Sidebar Profile Section Components */
+.profile-card-section {
+    background-color: var(--bg-secondary);
+    border: 1px solid var(--border-color);
+    border-radius: 12px;
+    padding: 30px;
+    text-align: center;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    height: fit-content;
+    position: sticky;
+    top: 40px; 
+    transition: border-color 0.3s ease, box-shadow 0.3s ease;
+    max-height: calc(100vh - 80px);
+    overflow-y: auto;
+}
+
+.profile-card-section::-webkit-scrollbar {
+    display: none;
+}
+
+.profile-card-section:hover {
+    border-color: var(--card-hover-border);
+    box-shadow: 0 12px 30px rgba(0, 0, 0, 0.2);
+}
+
+.profile-avatar-container {
+    position: relative;
+    margin-bottom: 20px;
+}
+
+.profile-avatar-img {
+    width: 110px;
+    height: 110px;
+    border-radius: 50%;
+    object-fit: cover;
+    border: 3px solid var(--bg-primary);
+    box-shadow: 0 0 0 3px var(--border-color);
+    transition: transform 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+}
+
+.profile-card-section:hover .profile-avatar-img {
+    transform: scale(1.05);
+    box-shadow: 0 0 0 3px var(--accent-color);
+}
+
+.profile-name {
+    font-size: 1.5rem;
+    font-weight: 700;
+    color: var(--text-main);
+    letter-spacing: -0.5px;
+}
+
+.profile-title {
+    color: var(--accent-color);
+    font-size: 0.95rem;
+    font-weight: 600;
+    margin-top: 2px;
+}
+
+.profile-location {
+    color: var(--text-muted);
+    font-size: 0.85rem;
+    margin-top: 4px;
+}
+
+.profile-divider {
+    border: 0;
+    height: 1px;
+    background-color: var(--border-color);
+    width: 100%;
+    margin: 25px 0;
+}
+
+/* Interactive Sidebar Actions */
+.theme-toggle-wrapper {
+    width: 100%;
+    margin-bottom: 12px;
+}
+
+.local-toggle-btn {
+    width: 100%;
+    background: var(--bg-surface);
+    color: var(--text-main);
+    border: 1px solid var(--border-color);
+    padding: 10px;
+    border-radius: 6px;
+    cursor: pointer;
+    font-weight: 600;
+    font-size: 0.85rem;
+    transition: all 0.3s ease;
+}
+
+.local-toggle-btn:hover {
+    border-color: var(--accent-color);
+    background-color: var(--accent-glow);
+    color: var(--accent-color);
+}
+
+.download-cv-btn {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background-color: var(--accent-color);
+    color: #ffffff;
+    padding: 12px;
+    border-radius: 6px;
+    text-decoration: none;
+    font-weight: 600;
+    font-size: 0.9rem;
+    width: 100%;
+    transition: all 0.3s ease;
+}
+
+.download-cv-btn:hover {
+    opacity: 0.9;
+    transform: translateY(-1px);
+    box-shadow: 0 4px 12px var(--accent-glow);
+}
+
+/* Custom Hardware Specifications Subcategory Module */
+.left-spec-card {
+    width: 100%;
+    text-align: left;
+}
+
+.left-spec-card h3 {
+    font-size: 0.8rem;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    color: var(--text-muted);
+    margin-bottom: 12px;
+}
+
+.spec-list {
+    list-style: none;
+}
+
+.spec-list li {
+    font-size: 0.82rem;
+    color: var(--text-main);
+    margin-bottom: 8px;
+    padding-bottom: 6px;
+    border-bottom: 1px dashed var(--border-color);
+}
+
+.spec-list li strong {
+    color: var(--text-muted);
+}
+
+/* Right Core Main Data Stream Area */
+.portfolio-details-wrapper {
+    display: flex;
+    flex-direction: column;
+    gap: 30px;
+}
+
+.details-card {
+    background-color: var(--bg-secondary);
+    border: 1px solid var(--border-color);
+    border-radius: 12px;
+    padding: 35px;
+    transition: border-color 0.3s ease, box-shadow 0.3s ease;
+}
+
+.details-card:hover {
+    border-color: var(--card-hover-border);
+}
+
+.details-card h2 {
+    font-size: 1.4rem;
+    font-weight: 700;
+    margin-bottom: 25px;
+    position: relative;
+    padding-bottom: 8px;
+}
+
+.details-card h2::after {
+    content: '';
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 40px;
+    height: 3px;
+    background-color: var(--accent-color);
+    border-radius: 2px;
+}
+
+.bio-lead-text {
+    font-size: 1.05rem;
+    line-height: 1.7;
+    color: var(--text-main);
+}
+
+/* Timeline System Structure Layout Grid Styles */
+.visual-timeline-container {
+    position: relative;
+    padding-left: 20px;
+    border-left: 2px solid var(--border-color);
+    display: flex;
+    flex-direction: column;
+    gap: 25px;
+}
+
+.timeline-node-item {
+    position: relative;
+}
+
+.node-marker-dot {
+    position: absolute;
+    left: -27px;
+    top: 6px;
+    width: 12px;
+    height: 12px;
+    border-radius: 50%;
+    background-color: var(--bg-secondary);
+    border: 3px solid var(--accent-color);
+    transition: background-color 0.3s ease;
+}
+
+.timeline-node-item:hover .node-marker-dot {
+    background-color: var(--accent-color);
+}
+
+.node-meta-payload h3 {
+    font-size: 1.15rem;
+    font-weight: 700;
+    margin-top: 2px;
+}
+
+.node-timestamp-tag {
+    font-size: 0.8rem;
+    font-weight: 700;
+    color: var(--accent-color);
+    background-color: var(--accent-glow);
+    padding: 2px 8px;
+    border-radius: 4px;
+}
+
+.node-institution {
+    display: block;
+    font-size: 0.9rem;
+    color: var(--text-muted);
+    margin-bottom: 6px;
+    font-weight: 500;
+}
+
+.node-meta-payload p {
+    font-size: 0.9rem;
+    color: var(--text-muted);
+}
+
+/* Styled Credentials & Certifications Grid */
+.certs-grid-layout {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 20px;
+}
+
+.cert-item-link {
+    background-color: var(--bg-surface);
+    border: 1px solid var(--border-color);
+    border-radius: 10px;
+    padding: 20px;
+    text-decoration: none;
+    color: inherit;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    transition: border-color 0.3s ease, transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.cert-item-link:hover {
+    border-color: var(--accent-color);
+    transform: translateY(-3px);
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.15);
+}
+
+.cert-authority {
+    font-size: 0.75rem;
+    font-weight: 700;
+    color: var(--accent-color);
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    display: block;
+    margin-bottom: 4px;
+}
+
+.cert-meta-box h3 {
+    font-size: 1.1rem;
+    color: var(--text-main);
+    margin-bottom: 8px;
+    line-height: 1.4;
+}
+
+.cert-meta-box p {
+    font-size: 0.85rem;
+    color: var(--text-muted);
+    line-height: 1.5;
+    margin-bottom: 12px;
+}
+
+.cert-action-view {
+    font-size: 0.8rem;
+    font-weight: 700;
+    color: var(--accent-color);
+    transition: gap 0.2s ease;
+}
+
+.cert-item-link:hover .cert-action-view {
+    text-decoration: underline;
+}
+
+/* Skill Array Components */
+.skills-intro {
+    color: var(--text-muted);
+    font-size: 0.95rem;
+    margin-bottom: 25px;
+}
+
+.skill-wrapper {
+    margin-bottom: 20px;
+}
+
+.skill-info {
+    display: flex;
+    justify-content: space-between;
+    font-size: 0.9rem;
+    margin-bottom: 8px;
+    font-weight: 600;
+}
+
+.skill-percentage-badge {
+    color: var(--accent-color);
+}
+
+/* Progress Bar Styles (with the loading animation) */
+.progress-bar-bg {
+    background-color: var(--bg-surface);
+    border-radius: 6px;
+    height: 8px;
+    width: 100%;
+    overflow: hidden;
+}
+
+.progress-fill {
+    background-color: var(--accent-color);
+    height: 100%;
+    width: 0%;
+
+    /* Smooth CSS transition for the fill animation */
+    transition: width 1.2s cubic-bezier(0.22, 1, 0.36, 1);
+
+    /* CSS Keyframe animation on page load */
+    animation: fillProgress 1.5s ease-out forwards;
+}
+
+/* It will shwow the progress bar fill animation on page load with a 0.3 seconds delay so that the animation showcased won't be missed */
+.fill-calculus { animation: loadCalculus 1.5s cubic-bezier(0.1, 1, 0.1, 1) 0.3s forwards; }
+.fill-hardware  { animation: loadHardware 1.5s cubic-bezier(0.1, 1, 0.1, 1) 0.3s forwards; }
+.fill-oop       { animation: loadOOP 1.5s cubic-bezier(0.1, 1, 0.1, 1) 0.3s forwards; }
+
+/* Smooth animation for progress bar fill (like loading from 0 to the desired percentage) */
+@keyframes loadCalculus { 
+    from { width: 0%; } 
+    to { width: 97%; } 
+}
+
+@keyframes loadHardware { 
+    from { width: 0%; } 
+    to { width: 95%; } 
+}
+
+@keyframes loadOOP { 
+    from { width: 0%; } 
+    to { width: 90%; } 
+}
+
+/* Project flex layouts for CSS grids */
+.projects-grid-layout {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+    gap: 20px;
+}
+
+.project-item-card {
+    background-color: var(--bg-surface);
+    border: 1px solid var(--border-color);
+    border-radius: 10px;
+    padding: 25px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    text-decoration: none;
+    color: inherit;
+    transition: border-color 0.3s ease, transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.project-item-card:hover {
+    border-color: var(--accent-color);
+    transform: translateY(-4px);
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.15);
+}
+
+.project-card-header h3 {
+    font-size: 1.15rem;
+    color: var(--text-main);
+}
+
+.project-tag {
+    display: inline-block;
+    color: var(--accent-color);
+    background-color: var(--accent-glow);
+    font-size: 0.7rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    padding: 2px 8px;
+    border-radius: 4px;
+    margin: 6px 0 12px 0;
+}
+
+.project-description {
+    font-size: 0.9rem;
+    color: var(--text-muted);
+    margin-bottom: 15px;
+}
+
+.project-note-box {
+    background-color: var(--bg-secondary);
+    border-left: 3px solid var(--accent-color);
+    padding: 12px;
+    border-radius: 4px;
+    font-size: 0.8rem;
+    color: var(--text-muted);
+}
+
+/* Portal Interaction Anchors Layout */
+.card-action-hint {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    margin-top: 15px;
+    font-size: 0.85rem;
+    font-weight: 700;
+    color: var(--accent-color);
+    transition: gap 0.2s ease;
+}
+
+.project-item-card:hover .card-action-hint {
+    gap: 10px;
+}
+
+/* Philosophic Bio (Biography) Statement Section Container */
+.portfolio-bio-section {
+    background-color: var(--bg-secondary);
+    border: 1px solid var(--border-color);
+    border-radius: 12px;
+    padding: 35px;
+}
+
+.portfolio-bio-section h2 {
+    font-size: 1.4rem;
+    margin-bottom: 25px;
+    position: relative;
+    padding-bottom: 8px;
+}
+
+.portfolio-bio-section h2::after {
+    content: '';
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 40px;
+    height: 3px;
+    background-color: var(--accent-color);
+    border-radius: 2px;
+}
+
+.bio-content-panel p {
+    font-size: 0.95rem;
+    line-height: 1.7;
+    color: var(--text-muted);
+}
+
+/* Contact footer with flex alignment and native vector styling */
+.portfolio-footer {
+    grid-column: 1 / -1;
+    background-color: var(--bg-secondary);
+    border: 1px solid var(--border-color);
+    border-radius: 12px;
+    padding: 40px;
+    text-align: center;
+    margin-top: 10px;
+    position: relative;
+    z-index: 10;
+}
+
+.portfolio-footer h2 {
+    font-size: 1.25rem;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    margin-bottom: 25px;
+}
+
+.contact-grid {
+    display: flex;
+    justify-content: center;
+    gap: 30px;
+    flex-wrap: wrap;
+    margin-bottom: 25px;
+}
+
+.contact-item-link {
+    text-decoration: none;
+    color: inherit;
+}
+
+.contact-bubble {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    background-color: var(--bg-primary);
+    border: 1px solid var(--border-color);
+    padding: 10px 20px;
+    border-radius: 30px;
+    font-size: 0.9rem;
+    color: var(--text-main);
+    transition: all 0.3s ease;
+}
+
+.contact-item-link:hover .contact-bubble {
+    border-color: var(--accent-color);
+    background-color: var(--accent-glow);
+    color: var(--accent-color);
+    transform: translateY(-2px);
+}
+
+.contact-bubble svg {
+    color: var(--text-muted);
+    transition: color 0.3s ease;
+}
+
+.contact-item-link:hover .contact-bubble svg {
+    color: var(--accent-color);
+}
+
+.portfolio-copyright {
+    font-size: 0.8rem;
+    color: var(--text-muted);
+    opacity: 0.6;
+}
+
+/* Entrance Animation Matrix */
+.animate-fade-in {
+    animation: fadeInEntrance 0.8s ease forwards;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+.projects-flex-column-layout {
+    display: flex;
+    flex-direction: column;
+    gap: 25px;
+}
+
+/* Project Card Base Layout (Mobile First) */
+.project-item-card {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+    text-align: left;
+    background-color: var(--bg-surface);
+    border: 1px solid var(--border-color);
+    border-radius: 10px;
+    padding: 20px;
+    text-decoration: none;
+    color: inherit;
+    transition: border-color 0.3s ease, transform 0.3s ease, box-shadow 0.3s ease;
+    width: 100%;
+    box-sizing: border-box;
+}
+
+.project-item-card:hover {
+    border-color: var(--accent-color);
+    transform: translateY(-4px);
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.2);
+}
+
+.project-main-content {
+    flex: 1;
+}
+
+/* Profile Picture (Personal Image) Wrapper*/
+.project-image-wrapper {
+    width: 280px;
+    height: 165px;
+    border-radius: 8px;
+    overflow: hidden;
+    border: 1px solid var(--border-color);
+    background-color: var(--bg-primary);
+    flex-shrink: 0; /* Prevents image squishing */
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+}
+
+.project-image-wrapper img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.project-item-card:hover .project-image-wrapper img {
+    transform: scale(1.05);
+}
+
+/* Left Sidebar Contact Redirect Component Anchor */
+.contact-me-btn {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: var(--bg-surface);
+    color: var(--text-main);
+    border: 1px solid var(--border-color);
+    padding: 12px;
+    border-radius: 6px;
+    text-decoration: none;
+    font-weight: 600;
+    font-size: 0.9rem;
+    width: 100%;
+    margin-bottom: 12px;
+    transition: all 0.3s ease;
+}
+
+.contact-me-btn:hover {
+    border-color: var(--accent-color);
+    background-color: var(--accent-glow);
+    color: var(--accent-color);
+}
+
+/* Clean UI Fallback Wrap for Small Screen Modifiers */
+@keyframes fadeInEntrance {
+    from { opacity: 0; transform: translateY(10px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+/* MEDIA RESPONSIVENESS FOR PORTFOLIO PAGE (Mobile-first, Tablet, Desktop)*/
+
+/* BASE MOBILE LAYER (< 768px) Default stacked structures for mobile phones (Mobile-First rule from good practice slides) */
+.portfolio-grid-container {
+    grid-template-columns: 1fr;
+    margin: 20px auto;
+    padding: 0 15px;
+}
+
+.profile-card-section {
+    position: static;
+    width: 100%;
+    max-height: none;
+}
+
+.project-item-card {
+    flex-direction: column; /* Stacks content vertically on mobile */
+    align-items: stretch;
+    gap: 20px;
+}
+
+.project-main-content {
+    width: 100%;
+}
+
+.project-image-wrapper {
+    width: 100%; /* Spans full width of the card on mobile */
+    height: 180px;
+    flex-shrink: 0;
+}
+
+.contact-grid {
+    flex-direction: column;
+    gap: 12px;
+}
+
+.contact-bubble {
+    width: 100%;
+    justify-content: center;
+}
+
+
+/* VIEWPORT NODE 2: TABLET or SMALL LAPTOPS (>= 768px) */
+@media (min-width: 768px) {
+    .contact-grid {
+        flex-direction: row;
+        gap: 16px;
+    }
+
+    .contact-bubble {
+        width: auto;
+    }
+
+    /* Restores side-by-side layout on tablet and PC */
+    .project-item-card {
+        flex-direction: row !important;
+        align-items: center;
+        justify-content: space-between;
+        gap: 30px;
+        padding: 25px;
+    }
+
+    .project-main-content {
+        flex: 1;
+    }
+
+    .project-image-wrapper {
+        width: 280px !important; /* Restores desktop screenshot width */
+        height: 165px !important;
+    }
+}
+
+
+/* VIEWPORT NODE 3: PC MONITORS or LARGE SCREENS (>= 1024px) */
+@media (min-width: 1024px) {
+    .portfolio-grid-container {
+        grid-template-columns: 320px 1fr; /* Two-column grid with sticky sidebar implemented */
+        gap: 30px;
+        margin: 40px auto;
+    }
+
+    .profile-card-section {
+        position: sticky;
+        top: 90px; /* Pins profile card under navigation bar while scrolling */
+        height: fit-content;
+    }
+}
+
+/* Print media query block to override browser background stripping and retain accurate progress bar widths during Ctrl P  print */
+@media print {
+    .progress-bar-bg {
+        border: 1px solid #000000 !important;
+        height: 8pt !important;
+        width: 100% !important;
+        background-color: #ffffff !important;
+        overflow: hidden !important;
+        position: relative !important;
+        -webkit-print-color-adjust: exact !important;
+        print-color-adjust: exact !important;
+    }
+
+    .progress-fill {
+        height: 100% !important;
+        background-color: #000000 !important;
+        box-shadow: inset 0 0 0 1000px #000000 !important;
+        -webkit-print-color-adjust: exact !important;
+        print-color-adjust: exact !important;
+        animation: none !important;
+        transition: none !important;
+    }
+
+    /* Locks print target widths to match portfolio skill percentages */
+    .fill-calculus { width: 97% !important; }
+    .fill-hardware { width: 95% !important; }
+    .fill-oop      { width: 90% !important; }
+}

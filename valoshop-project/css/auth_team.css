@@ -1,0 +1,366 @@
+/* general */
+/* main color palette, valorant-ish red/blue/green vibe */
+:root {
+    --valo-blue: #920713;
+    --valo-green: #2ecc71;
+    --valo-red: #ff4655;
+    --valo-white: #f5f7fa;
+}
+
+/* light mode overrides, toggled via data-theme attribute on body */
+body[data-theme="light"] {
+    --valo-blue: #121520;
+    --valo-white: #ffffff;
+}
+
+body {
+    background: var(--valo-bg);
+    color: var(--valo-text);
+    font-family: Georgia, "Times New Roman", serif;
+}
+
+/* register and login */
+/* both pages centered vertically/horizontally the same way */
+#register-page,
+#login-page {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    
+}
+
+#register-page * , #login-page *, #team-page *{
+    box-sizing: border-box;
+    
+}
+
+/* title section */
+#register-page #progress-bar {
+    width: 100%;
+    max-width: 20rem;
+}
+/* empty grey track for the multi-step progress bar */
+.progress-track {
+    width: 100%;
+    max-width: 400px;
+    height: 8px;
+    background: #2a2a2a;
+    border-radius: 999px;
+    overflow: hidden;
+    margin: 8px auto;
+}
+
+/* the actual filled part, width gets updated per step (currently step 1 = 33%) */
+.progress-fill {
+    height: 100%;
+    width: 33%;
+    background: var(--valo-green); 
+    border-radius: 999px;
+    transition: width 300ms ease;
+}
+#register-h1, #login-h1, #team-h1  {
+    color: var(--valo-red);
+    font-size: 2rem;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    margin-bottom: 30px;
+}
+
+/* form box */
+/* set colors within the form wrapper so they wouldn't be affected the light or dark mode */
+#form-wrapper {
+    /* these vars are scoped to just the form so the page-level light/dark
+       theme toggle doesn't change the form's own colors */
+    --valo-text: #121520;
+    --valo-border: #cdcdcd;
+    --valo-surface-2-text: #ffffff;
+    --valo-bg: #fdfcf9;
+    --valo-muted: #777777;
+
+    width: 430px;
+    background: var(--valo-bg);
+    color: var(--valo-text);
+    padding: 40px;
+    border-top: 6px solid var(--valo-red);
+    box-shadow:
+        0 15px 40px rgba(0,0,0,.6);
+    border-radius: 5px;
+}
+
+#form-wrapper h2{
+    text-align:center;
+    margin-bottom:25px;
+    color: var(--valo-text);
+    font-size:28px;
+    text-transform:uppercase;
+}
+
+#form-wrapper h3{
+    margin-bottom:20px;
+    color:var(--valo-red);
+    text-transform:uppercase;
+}
+/* the "OR" divider label between login options */
+#form-wrapper #or {
+    margin-bottom:20px;
+    color: var(--valo-red);
+    text-transform:uppercase;
+    display: flex;
+    justify-content: center;
+}
+#form-wrapper #divider {
+    border: none;
+    height: 3px;
+    background: var(--valo-text);
+    width: 100%;
+    margin-top: 10%;
+}
+#form-wrapper label{
+    margin-bottom:8px;
+    font-weight:600;
+}
+
+/* inputs */
+
+/* shared base styling for all text/password/email fields in the form */
+#form-wrapper input[type="text"],
+#form-wrapper input[type="password"], 
+#form-wrapper input[type="email"]{
+    display:block;
+    width:100%;
+    padding:14px;
+    border:none;
+    border-bottom:3px solid var(--valo-border);
+    background:var(--valo-surface-2-text);
+    color: var(--valo-text);
+    font-size:16px;
+    transition:.3s;
+}
+
+/* expanded selectors to support loginForm input elements focus styling states */
+/* red underline + glow on focus, covers both the register and login forms */
+#form-wrapper #registerForm input[type="text"]:focus,
+#form-wrapper #registerForm input[type="password"]:focus,
+#form-wrapper #registerForm input[type="email"]:focus,
+#form-wrapper #loginForm input[type="text"]:focus,
+#form-wrapper #loginForm input[type="password"]:focus {
+    outline:none;
+    border-bottom:3px solid  var(--valo-red);
+    box-shadow:0 4px 15px rgba(255,70,85,.25);
+}
+
+/* expanded selectors to support loginForm input elements valid styling states */
+/* green underline once a field passes HTML validation */
+#form-wrapper #registerForm  input[type="text"]:valid,
+#form-wrapper #registerForm input[type="password"]:valid,
+#form-wrapper #registerForm input[type="email"]:valid {
+    border-bottom: 3px solid  var(--valo-green);
+}
+
+/* consolidated duplicate password holder rule block selections */
+/* wraps the password input + show/hide eye icon side by side */
+#form-wrapper #password-holder,
+#password-holder {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    width: 100%;
+}
+#password-holder img {
+    width: 20px;
+    cursor: pointer;
+    flex-shrink: 0;
+}
+/* radio */
+
+#form-wrapper input[type="radio"]{
+    margin-right:8px;
+    accent-color: var(--valo-red);
+}
+
+#form-wrapper .step p{
+    margin-bottom:15px;
+    font-weight:bold;
+}
+
+/* consistent layout containment boundaries sizing for payment icons */
+/* keeps payment method logos (visa/mastercard etc) aligned to a fixed height */
+.payment-logo-wrapper {
+    display: flex;
+    align-items: center;
+    justify-content: flex-start;
+    height: 40px;
+    margin: 8px 0 15px 0;
+}
+
+.payment-logo-wrapper img {
+    max-height: 100%;
+    width: auto;
+    object-fit: contain;
+}
+
+/* social login row (google/discord/etc under the "OR" divider) */
+#form-wrapper .or-option{
+    display: flex;
+    justify-content: center;
+}
+#form-wrapper .or-option a {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+
+    text-decoration: none;
+    color: var(--valo-text);
+    font-weight: bold;
+    transition: 0.2s ease;
+}
+
+#form-wrapper .or-option img {
+    width: 10%;
+    transition: 0.2s ease;
+}
+#form-wrapper .or-option a:hover {
+    color:  var(--valo-red);
+    transform: translateY(-3px);
+}
+
+#form-wrapper .or-option a:hover img {
+    transform: scale(1.1);
+}
+/* buttons */
+
+/* next/back buttons pinned to opposite ends of the form footer */
+#form-wrapper .button-group {
+    display: flex;
+    justify-content: space-between;
+    width: 100%;
+}
+#form-wrapper .button-group #first-next {
+    margin-left: auto; /* pushes it to the right when there's no Back button yet (step 1) */
+}
+#form-wrapper #login-button {
+    display: flex;
+    justify-content: center; /* Center Login button */
+}
+#form-wrapper button{
+    cursor:pointer;
+    padding:14px 28px;
+    border:none;
+    background: var(--valo-red);
+    color:var(--valo-surface-2-text);
+    font-weight:bold;
+    letter-spacing:1px;
+    transition:.25s;
+    margin-top:20px;
+    text-transform: uppercase;
+}
+
+#form-wrapper button:hover{
+    background:var(--valo-blue);
+    transform:translateY(-2px);
+}
+
+/* grey "Back" button, styled differently from the red primary buttons */
+#form-wrapper .Back-Button{
+    background:#777777;
+}
+
+#form-wrapper .Back-Button:hover{
+    background:#444444;
+}
+/* error */
+/* inline validation message under a field, reserves space even when empty
+   so the layout doesn't jump when an error appears */
+.error-text {
+    display: block;
+    color: var(--valo-red);
+    font-size: 0.85rem;
+    min-height: 1.1em;
+    margin-top: 2px;
+}
+
+/* animation */
+
+/* multi-step form: only the active step is shown */
+#form-wrapper .step{
+    display:none;
+}
+
+#form-wrapper .step.active{
+    display:block;
+    animation:fade .35s ease;
+}
+
+/* team */
+#team-page {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 60px 2rem;
+    text-align: center;
+}
+
+/* responsive grid of teammate cards, auto-wraps based on width */
+#team-members {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 30px;
+    max-width: 1000px;
+    width: 100%;
+}
+
+.teammate {
+    background: var(--valo-surface);
+    border: 1px solid var(--valo-border);
+    border-top: 4px solid var(--valo-red);
+    border-radius: 5px;
+    padding: 25px 15px;
+    text-decoration: none;
+    color: var(--valo-text);
+    transition: transform 0.25s ease, border-top-color 0.25s ease;
+}
+
+.teammate:hover {
+    transform: translateY(-6px); /* card lifts up slightly on hover */
+}
+
+.teammate img {
+    width: 110px;
+    height: 110px;
+    object-fit: cover;
+    border-radius: 50%; /* circular avatar */
+    border: 3px solid var(--valo-border); 
+    margin: 0 auto 15px auto; 
+    display: block;
+}
+
+.teammate h3 {
+    margin: 0 0 6px;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    font-size: 1.1rem;
+}
+
+.teammate p {
+    margin: 0;
+    color: var(--valo-muted);
+    font-size: 0.9rem;
+}
+/* role/rank text inside the teammate description, styled a bit brighter */
+.teammate p span {
+    color: var(--valo-text);
+    font-size: 1rem;
+}
+
+/* fade-and-slide-up entrance used when a form step becomes active */
+@keyframes fade{
+    from{
+        opacity:0;
+        transform:translateY(15px);
+    }
+    to{
+        opacity:1;
+        transform:translateY(0);
+    }
+}

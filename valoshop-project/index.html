@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Valoshop | Home</title>
+    <link rel="stylesheet" href="css/global.css">
+    <link rel="stylesheet" href="css/index.css">
+</head>
+
+<body>
+    <!-- Unified Navigation Bar - Perfectly matches catalog.html layout structure -->
+    <header class="site-header catalog-header"> 
+        <a href="./index.html" class="logo">VALOSHOP</a>
+        <nav class="catalog-nav" aria-label="Main Navigation">
+            <ul class="nav-links">
+                <li><a href="./index.html" class="active">Home</a></li>
+                <li><a href="./catalog.html">Catalogue</a></li>
+                <li><a href="./redeem.html">Redeem</a></li>
+                <li><a href="./team.html">Team</a></li>
+            </ul>
+            <div class="nav-actions"> 
+                <button class="theme-toggle" id="theme-toggle" type="button">🌙</button> 
+                <ul class="nav-auth offline" id="loggedout-auth">
+                    <li><a href="./login.html" class="btn-login">Log In</a></li>
+                    <li><a href="./register.html" class="btn-signup">Sign Up</a></li>
+                </ul>
+                <ul class="nav-auth" id="loggedin-auth">
+                    <li><button class="btn-logout" id="logoutBtn">Log Out</button></li>
+                </ul>
+            </div>
+        </nav>
+    </header>
+
+    <main>
+        <!-- HERO SECTION -->
+        <section class="hero">
+            <div class="hero-content">
+                <h1>Buy Discounted Valorant Skin Vouchers Instantly</h1>
+                <p>Skip the Night Market. Enjoy year-round discounts with instant voucher delivery.</p>
+                <a href="./catalog.html" class="btn">Browse Catalogue</a>
+            </div>
+        </section>
+
+        <!-- FEATURED DEALS SECTION -->
+        <section class="featured">
+            <h2>Featured Deals</h2>
+            <div class="featured-grid">
+                <!-- Elderflame Vandal: Passes target text query params inside URL string paths -->
+                <a href="./catalog.html?search=Elderflame+Vandal">
+                    <div class="feature-card" onmouseenter="playPreview(this)" onmouseleave="pausePreview(this)">
+                        <span class="card-rarity-badge ultra">ULTRA</span>
+                        <div class="weapon-image-frame">
+                            <img src="./assets/images/catalog/elderflame-vandal.png" alt="Elder Flame asset" class="catalog-skin-img"> 
+                            <video class="catalog-skin-vid" loop muted playsinline style="display:none;">
+                                <source src="./assets/videos/catalog/elderflame-vandal.mp4" type="video/mp4">
+                            </video>
+                        </div>
+                        <h3>Elderflame Vandal</h3>
+                        <!-- Matches structural price-matrix classes exactly -->
+                        <div class="price-matrix"> 
+                            <span class="original-price">VP 2475</span>
+                            <span class="discounted-price">VP 2227</span>
+                        </div>
+                    </div>
+                </a>
+
+                <!-- Reaver Vandal -->
+                <a href="./catalog.html?search=Reaver+Vandal">
+                    <div class="feature-card" onmouseenter="playPreview(this)" onmouseleave="pausePreview(this)">
+                        <span class="card-rarity-badge premium">PREMIUM</span>
+                        <div class="weapon-image-frame">
+                            <img src="./assets/images/catalog/reaver-vandal.png" alt="Reaver Vandal asset" class="catalog-skin-img">
+                            <video class="catalog-skin-vid" loop muted playsinline style="display:none;">
+                                <source src="./assets/videos/catalog/reaver-vandal.mp4" type="video/mp4">
+                            </video>
+                        </div>
+                        <h3>Reaver Vandal</h3>
+                        <div class="price-matrix">
+                            <span class="original-price">VP 1775</span>
+                            <span class="discounted-price">VP 1595</span>
+                        </div>
+                    </div>
+                </a>
+
+                <!-- Rogue Bandit -->
+                <a href="./catalog.html?search=Rogue+Bandit">
+                    <div class="feature-card" onmouseenter="playPreview(this)" onmouseleave="pausePreview(this)">
+                        <span class="card-rarity-badge ultra">ULTRA</span>
+                        <div class="weapon-image-frame">
+                            <img src="./assets/images/catalog/rogue-bandit.png" alt="Rogue Bandit asset" class="catalog-skin-img">
+                            <video class="catalog-skin-vid" loop muted playsinline style="display:none;">
+                                <source src="./assets/videos/catalog/rogue-bandit.mp4" type="video/mp4">
+                            </video>
+                        </div>
+                        <h3>Rogue Bandit</h3>
+                        <div class="price-matrix">
+                            <span class="original-price">VP 2475</span>
+                            <span class="discounted-price">VP 2227</span>
+                        </div>
+                    </div>
+                </a>
+            </div>
+        </section>
+
+        <!-- WHY SECTION -->
+        <section class="why">
+            <h2>Why Choose Valoshop?</h2>
+            <div class="why-grid">
+                <div class="why-card">
+                    <div class="why-icon">
+                        <img src="./assets/images/index/light.svg" alt="Instant Delivery">
+                    </div>
+                    <h3>Instant Delivery</h3>
+                    <p>Receive your voucher code immediately after completing your purchase.</p>
+                </div>
+
+                <div class="why-card">
+                    <div class="why-icon">
+                        <img src="./assets/images/index/discount.svg" alt="Flat Discount">
+                    </div>
+                    <h3>Flat 10% Discount</h3>
+                    <p>Enjoy consistent savings all year long.</p>
+                </div>
+
+                <div class="why-card">
+                    <div class="why-icon">
+                        <img src="./assets/images/index/shield.svg" alt="Secure Redemption">
+                    </div>
+                    <h3>Secure Redemption</h3>
+                    <p>Safe voucher redemption with a simple verification process.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- REVIEWS -->
+        <section class="testimonial">
+            <h2>What Players Say</h2>
+            <div class="slider">
+                <h3 id="customerName">Alex</h3>
+                <p id="customerReview">"Fast delivery and easy redemption!"</p>
+                <div class="slider-dots" id="sliderDots" role="group" aria-label="Customer reviews"></div>
+            </div>
+        </section>
+
+        <section class="cta">
+            <h2>Ready to Upgrade Your Collection?</h2>
+            <p>Browse our discounted weapon skins and receive your voucher instantly.</p>
+            <a href="./catalog.html" class="btn">Shop Now</a>
+        </section>
+    </main>
+
+    <footer class="site-footer">
+        <div class="footer-disclaimer">
+            <p>This is a student project made for academic purposes only. Everything on this site is <strong>fake and not real</strong> it is <strong>not affiliated with or endorsed by Riot Games</strong>.</p>
+            <p>Please <strong>do not enter any real personal information</strong> (real names, real emails, real passwords, etc.). Any data you submit is stored locally in your browser only and is not sent anywhere.</p>
+            <p>However we are <strong>not responsible</strong> for any data you choose to enter or any consequences of using this demo site.</p>
+            <p class="footer-copy">&copy; 2026 Student Project For educational use only.</p>
+        </div>
+    </footer>
+    
+    <script src="js/global.js"></script>
+    <script src="js/catalog.js"></script>
+    <script src="js/index.js"></script>
+</body>
+</html>

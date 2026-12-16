@@ -1,0 +1,560 @@
+/* ===== ROOT VARIABLES ===== */
+/* keeping all colors/spacing here so its easy to tweak the whole theme from one place */
+:root {
+    --bg-primary: #0a0f0a;
+    --bg-secondary: #121f14;
+    --border-color: #1f2d20;
+    --accent: #10b981;
+    --accent-hover: #34d399;
+    --text-primary: #f0f6fc;
+    --text-secondary: #c9d1d9;
+    --text-muted: #8b949e;
+    --section-gap: 60px;
+    --radius: 14px;
+    --shadow: 0 8px 20px rgba(16, 185, 129, 0.15);
+    --transition: 0.3s ease;
+}
+
+/* ===== RESET & BASE ===== */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box; /* so padding doesnt mess up the widths later */
+}
+
+body {
+    font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+    /* diagonal dark green gradient, gives a subtle depth instead of flat black */
+    background: linear-gradient(135deg,
+            #0a0f0a 0%,
+            #0d1a12 30%,
+            #0a0f0a 60%,
+            #0d1a12 100%);
+    background-attachment: fixed;
+    color: var(--text-secondary);
+    line-height: 1.6;
+    padding: 0 20px 30px;
+    min-height: 100vh;
+}
+
+/* ===== GRID BACKGROUND ===== */
+/* these two pseudo-elements draw the faint "circuit board" grid lines behind everything */
+body::before {
+    content: "";
+    position: fixed;
+    inset: 0;
+    background-image:
+        linear-gradient(rgba(16, 185, 129, 0.12) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(16, 185, 129, 0.12) 1px, transparent 1px);
+    background-size: 60px 60px;
+    pointer-events: none; /* dont want this to block clicks on real content */
+    z-index: 0;
+}
+
+/* dots on top of the grid lines, at the intersections basically */
+body::after {
+    content: "";
+    position: fixed;
+    inset: 0;
+    background-image: radial-gradient(circle,
+            rgba(16, 185, 129, 0.2) 1px,
+            transparent 1px);
+    background-size: 60px 60px;
+    pointer-events: none;
+    z-index: 0;
+}
+
+/* ===== NAVBAR ===== */
+.navbar {
+    position: sticky;
+    top: 0;
+    z-index: 50;
+    background: rgba(10, 15, 10, 0.92);
+    backdrop-filter: blur(12px); /* glass/frosted look when content scrolls under it */
+    -webkit-backdrop-filter: blur(12px); /* safari need the prefix */
+    border-bottom: 1px solid var(--border-color);
+    padding: 0 20px;
+    box-shadow: 0 2px 20px rgba(0, 0, 0, 0.5);
+}
+
+.navbar-inner {
+    max-width: 1000px;
+    margin: 0 auto;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 14px 0;
+    gap: 15px;
+}
+
+.navbar .logo {
+    font-weight: 700;
+    font-size: 20px;
+    color: var(--accent);
+    letter-spacing: 1px;
+    background: rgba(16, 185, 129, 0.1);
+    padding: 4px 14px;
+    border-radius: 8px;
+    border: 1px solid rgba(16, 185, 129, 0.2);
+}
+
+.navbar .nav-links {
+    display: flex;
+    gap: 10px;
+    flex-wrap: wrap;
+}
+
+.navbar .nav-links a {
+    color: var(--text-secondary);
+    text-decoration: none;
+    font-size: 14px;
+    font-weight: 500;
+    padding: 6px 14px;
+    border-radius: 20px;
+    transition: all var(--transition);
+    position: relative;
+}
+
+.navbar .nav-links a:hover {
+    color: var(--accent);
+    background: rgba(16, 185, 129, 0.08);
+}
+
+/* little underline that grow from center on hover, using ::after so no extra markup needed */
+.navbar .nav-links a::after {
+    content: "";
+    position: absolute;
+    bottom: 2px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 0;
+    height: 2px;
+    background: var(--accent);
+    transition: width var(--transition);
+    border-radius: 2px;
+}
+
+.navbar .nav-links a:hover::after {
+    width: 60%;
+}
+
+/* ===== CONTAINER ===== */
+/* the "card" that holds the whole page content, floats over the grid background */
+.container {
+    max-width: 1000px;
+    margin: 30px auto 0;
+    padding: 40px 40px 30px;
+    background: rgba(18, 31, 20, 0.88);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    border-radius: 20px;
+    border: 1px solid rgba(16, 185, 129, 0.12);
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.6);
+    position: relative;
+    z-index: 1; /* need this so it sit above the grid bg pseudo-elements */
+}
+
+/* ===== SCROLL OFFSET ===== */
+/* invisible anchor points, used so anchor links dont get hidden behind sticky navbar */
+.scroll-offset {
+    scroll-margin-top: 90px;
+    display: block;
+    height: 0;
+    width: 0;
+}
+
+/* ===== HEADER (profile photo + name/title) ===== */
+.header {
+    display: flex;
+    align-items: center;
+    gap: 30px;
+    flex-wrap: wrap;
+    padding-bottom: 40px;
+    border-bottom: 2px solid var(--border-color);
+    margin-bottom: var(--section-gap);
+}
+
+.avatar {
+    width: 180px;
+    height: 220px;
+    border-radius: var(--radius);
+    overflow: hidden;
+    flex-shrink: 0; /* stop it from shrinking when nav-links wrap on small screens */
+    border: 3px solid var(--accent);
+    box-shadow: var(--shadow);
+    background: var(--bg-primary);
+    transition:
+        transform var(--transition),
+        box-shadow var(--transition);
+}
+
+.avatar:hover {
+    transform: scale(1.02);
+    box-shadow: 0 12px 30px rgba(16, 185, 129, 0.25);
+}
+
+.avatar img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+}
+
+.header-info h1 {
+    font-size: 32px;
+    font-weight: 700;
+    color: var(--text-primary);
+}
+
+.header-info .title {
+    font-size: 18px;
+    color: var(--text-muted);
+    margin: 4px 0 10px;
+}
+
+/* ===== BUTTONS ===== */
+.btn {
+    display: inline-block;
+    background: var(--accent);
+    color: #fff;
+    padding: 10px 28px;
+    border-radius: 30px;
+    text-decoration: none;
+    font-weight: 500;
+    font-size: 15px;
+    transition: 0.25s;
+    border: none;
+    cursor: pointer;
+}
+
+.btn:hover {
+    background: var(--accent-hover);
+    transform: translateY(-2px);
+    box-shadow: 0 6px 14px rgba(16, 185, 129, 0.3);
+}
+
+/* ===== SECTIONS ===== */
+/* generic wrapper, gives consistent spacing between about/timeline/skills/etc */
+.section {
+    margin-top: var(--section-gap);
+}
+
+.section h2 {
+    font-size: 22px;
+    font-weight: 600;
+    color: var(--text-primary);
+    border-left: 5px solid var(--accent); /* little accent bar next to heading */
+    padding-left: 15px;
+    margin-bottom: 22px;
+}
+
+/* ===== ABOUT ===== */
+.about-text {
+    color: var(--text-secondary);
+    font-size: 16px;
+    max-width: 700px;
+    line-height: 1.8;
+}
+
+.about-text p {
+    margin-bottom: 12px;
+}
+
+.about-text p:last-child {
+    margin-bottom: 0; /* dont want extra gap after the last paragraph */
+}
+
+/* ===== TIMELINE (education/experience history) ===== */
+.timeline {
+    border-left: 3px solid var(--accent);
+    padding-left: 22px;
+    display: flex;
+    flex-direction: column;
+    gap: 28px;
+}
+
+.timeline-item {
+    position: relative;
+}
+
+/* the little dot marker that sits on the vertical line, per timeline entry */
+.timeline-item::before {
+    content: "";
+    position: absolute;
+    left: -28px;
+    top: 6px;
+    width: 12px;
+    height: 12px;
+    border-radius: 50%;
+    background: var(--accent);
+    border: 2px solid var(--bg-secondary);
+}
+
+.timeline-item h3 {
+    font-size: 17px;
+    font-weight: 600;
+    color: var(--text-primary);
+    margin-bottom: 6px;
+}
+
+.timeline-item p {
+    color: var(--text-muted);
+    font-size: 15px;
+    line-height: 1.7;
+}
+
+/* ===== SKILLS (progress bars) ===== */
+.skill-row {
+    margin-bottom: 16px;
+}
+
+.skill-head {
+    display: flex;
+    justify-content: space-between;
+    font-size: 0.95rem;
+    margin-bottom: 6px;
+    color: var(--text-secondary);
+}
+
+.skill-head span:first-child {
+    font-weight: 600;
+    color: var(--text-primary);
+}
+
+.skill-level {
+    font-size: 0.85rem;
+    font-weight: 600;
+    color: var(--text-muted);
+}
+
+/* the gray "empty" track behind each bar */
+.skill-track {
+    height: 8px;
+    background: #1a2a1a;
+    border-radius: 20px;
+    overflow: hidden;
+}
+
+/* actual filled bar, width get overridden per skill below */
+.skill-fill {
+    height: 100%;
+    background: linear-gradient(90deg, #10b981, #34d399);
+    border-radius: 20px;
+    width: 0%;
+}
+
+/* Skill widths — just hardcoded per skill, could probably do this with inline style
+   instead but this way its all in one place and easy to see/adjust */
+.skill-row.python .skill-fill {
+    width: 95%;
+}
+
+.skill-row.html .skill-fill {
+    width: 80%;
+}
+
+.skill-row.css .skill-fill {
+    width: 75%;
+}
+
+.skill-row.javascript .skill-fill {
+    width: 80%;
+}
+
+.skill-row.responsive .skill-fill {
+    width: 80%;
+}
+
+.skill-row.git .skill-fill {
+    width: 65%;
+}
+
+/* ===== PROJECTS ===== */
+.project-card {
+    display: flex;
+    gap: 25px;
+    background: var(--bg-primary);
+    border-radius: var(--radius);
+    padding: 24px;
+    border: 1px solid var(--border-color);
+    margin-top: 20px;
+    transition: var(--transition);
+}
+
+.project-card:hover {
+    border-color: var(--accent);
+    box-shadow: 0 8px 25px rgba(16, 185, 129, 0.08);
+}
+
+.project-image {
+    flex: 0 0 250px; /* fixed width so text side doesnt push it around */
+    height: 180px;
+    border-radius: 10px;
+    overflow: hidden;
+    background: #1a2a1a;
+    border: 1px solid var(--border-color);
+}
+
+.project-image img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+}
+
+.project-content {
+    flex: 1; /* takes up whatever space is left next to the image */
+}
+
+.project-content h3 {
+    color: var(--accent);
+    margin-bottom: 8px;
+}
+
+.project-content p {
+    color: var(--text-secondary);
+    margin-bottom: 6px;
+    line-height: 1.7;
+}
+
+.project-content strong {
+    color: var(--text-primary);
+}
+
+.project-link {
+    display: inline-block;
+    background: var(--accent);
+    color: #fff;
+    padding: 8px 22px;
+    border-radius: 25px;
+    text-decoration: none;
+    font-size: 14px;
+    font-weight: 500;
+    transition: 0.2s;
+    margin-top: 6px;
+}
+
+.project-link:hover {
+    background: var(--accent-hover);
+}
+
+/* ===== PASSION (personal interests blurb) ===== */
+.passion-box {
+    background: var(--bg-primary);
+    padding: 22px 26px;
+    border-radius: var(--radius);
+    border-left: 5px solid var(--accent);
+    color: var(--text-secondary);
+    line-height: 1.8;
+    font-size: 16px;
+}
+
+.passion-box p {
+    margin-bottom: 10px;
+}
+
+.passion-box p:last-child {
+    margin-bottom: 0;
+}
+
+/* ===== CONTACT ===== */
+.contact-links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 18px;
+    margin-top: 8px;
+}
+
+.contact-links a {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    background: #1a2a1a;
+    padding: 12px 24px;
+    border-radius: 30px;
+    color: var(--text-secondary);
+    text-decoration: none;
+    font-weight: 500;
+    transition: 0.2s;
+    border: 1px solid var(--border-color);
+}
+
+/* on hover the pill fill in with accent color, feels like a little "active" state */
+.contact-links a:hover {
+    background: var(--accent);
+    color: var(--bg-primary);
+    border-color: var(--accent);
+}
+
+/* ===== FOOTER ===== */
+.footer {
+    margin-top: 50px;
+    padding-top: 25px;
+    border-top: 2px solid var(--border-color);
+    text-align: center;
+    color: var(--text-muted);
+    font-size: 14px;
+}
+
+/* ===== RESPONSIVE ===== */
+@media (max-width: 768px) {
+    /* project card image goes on top of text instead of side-by-side */
+    .project-card {
+        flex-direction: column;
+    }
+
+    .project-image {
+        flex: 0 0 auto;
+        width: 100%;
+        height: 160px;
+    }
+}
+
+@media (max-width: 600px) {
+    .container {
+        padding: 20px;
+    }
+
+    /* stack the avatar + name vertically and center everything on small screens */
+    .header {
+        flex-direction: column;
+        text-align: center;
+        gap: 20px;
+        padding-bottom: 30px;
+        margin-bottom: 40px;
+    }
+
+    .header-info h1 {
+        font-size: 26px;
+    }
+
+    .avatar {
+        width: 140px;
+        height: 170px;
+    }
+
+    .navbar-inner {
+        flex-direction: column;
+        align-items: center;
+        padding: 12px 0;
+        gap: 8px;
+    }
+
+    .navbar .nav-links {
+        gap: 6px;
+        justify-content: center;
+    }
+
+    .navbar .nav-links a {
+        font-size: 13px;
+        padding: 4px 10px;
+    }
+
+    .scroll-offset {
+        scroll-margin-top: 120px;
+    }
+
+    .section {
+        margin-top: 40px;
+    }
+}

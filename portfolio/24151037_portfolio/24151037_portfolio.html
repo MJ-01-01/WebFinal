@@ -1,0 +1,319 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Loke Hok Mun | Lead Catalog Architect Portfolio</title>
+    <!-- Main CSS Sheet for Screens Viewport -->
+    <link rel="stylesheet" href="./css/24151037_portfolio.css" media="screen">
+    <!-- Print CSS Sheet for CV Layouts (black and white and minimal interaction or layout hindrance when printing) -->
+    <link rel="stylesheet" href="./css/24151037_print.css" media="print">
+</head>
+<body>
+
+    <!-- Main Grid Layout for the Portfolio Content -->
+    <main class="portfolio-grid-container">
+        
+        <!-- Profile Card (Flexbox Layout) -->
+        <section class="profile-card-section">
+            <div class="profile-avatar-container">
+                <!-- Profile Picture of the Portfolio Owner -->
+                <img src="./images/hokmun.jpg" alt="Loke Hok Mun Profile Picture" class="profile-avatar-img">
+            </div>
+            <!-- Some Personal Information for Profile Section -->
+            <h1 class="profile-name">Loke Hok Mun</h1>
+            <p class="profile-title">Lead Catalog Architect</p>
+            <p class="profile-location">Puchong, Selangor, Malaysia</p>
+            
+            <hr class="profile-divider">
+            
+            <!-- Theme Toggle Button Feature (dark mode / light mode) for my portfolio page-->
+            <div class="theme-toggle-wrapper">
+                <button id="localThemeToggle" class="local-toggle-btn">Switch Theme View</button>
+            </div>
+
+            <!-- Smooth anchor redirect button target down to footer -->
+            <a href="#contact-section" class="contact-me-btn">
+                Contact Me / Connect
+            </a>
+
+            <!-- The Download CV Button - Uses standard print function (Ctrl+P works too)-->
+            <a href="#" class="download-cv-btn" onclick="window.print(); return false;">
+                Print / Export Professional CV
+            </a>
+
+            <!-- Hardware Specifications Section -->
+            <div class="profile-divider"></div>
+            <div class="left-spec-card">
+                <h3>Architecture Environment</h3>
+                <ul class="spec-list">
+                    <li><strong>OS:</strong> Windows 11 Pro</li>
+                    <li><strong>CPU:</strong> AMD Ryzen 5 7500F</li>
+                    <li><strong>GPU:</strong> NVIDIA RTX 3080 Architecture</li>
+                    <li><strong>RAM:</strong> 32GB DDR5 6000MHz</li>
+                </ul>
+            </div>
+        </section>
+
+        <!-- Main Content Area that includes Bio, Education, Skills, and Projects -->
+        <div class="portfolio-details-wrapper">
+            
+            <!-- Biography Section -->
+            <section class="details-card animate-fade-in">
+                <h2>Executive Summary</h2>
+                <p class="bio-lead-text">Hello! I am Hok Mun, and I am 19 years old. I am a Computer Science undergraduate student at Sunway University with a passion for programming, computer systems hardware architecture, and front-end optimization. I enjoy solving challenges like breaking down complex backend engineering into clean and structured interfaces.</p>
+            </section>
+
+                        <!-- Technical Skills Section with Progress Bars (these are based on my experience from various projects and coursework) -->
+            <section class="details-card">
+                <h2>Technical Infrastructure Mastery</h2>
+                <p class="skills-intro">An accurate visual representation of my technical capabilities.</p>
+                
+                <!-- Calculus Skill Section-->
+                <div class="skill-wrapper">
+                    <div class="skill-info">
+                        <span>Advanced Mathematics & Calculus</span>
+                        <span class="skill-percentage-badge">97%</span>
+                    </div>
+                    <div class="progress-bar-bg">
+                        <div class="progress-fill fill-calculus" style="width: 97%;"></div>
+                    </div>
+                </div>
+
+                <!-- Hardware Skill Section -->
+                <div class="skill-wrapper">
+                    <div class="skill-info">
+                        <span>Computer Systems & Hardware Architecture</span>
+                        <span class="skill-percentage-badge">95%</span>
+                    </div>
+                    <div class="progress-bar-bg">
+                        <div class="progress-fill fill-hardware" style="width: 95%;"></div>
+                    </div>
+                </div>
+
+                <!-- OOP Skill Section-->
+                <div class="skill-wrapper">
+                    <div class="skill-info">
+                        <span>Object-Oriented Programming (OOP)</span>
+                        <span class="skill-percentage-badge">90%</span>
+                    </div>
+                    <div class="progress-bar-bg">
+                        <div class="progress-fill fill-oop" style="width: 90%;"></div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Education Background Section -->
+            <section class="details-card">
+                <h2>Academic Matrix</h2>
+                <div class="visual-timeline-container">
+                    
+                    <!-- Academic Achievements Timeline (starting from the most recent)-->
+                    <!-- This is the most recent - Sunway University -->
+                    <div class="timeline-node-item">
+                        <div class="node-marker-dot"></div>
+                        <div class="node-meta-payload">
+                            <span class="node-timestamp-tag">2026 &ndash; Present</span>
+                            <h3>BSc (Hons) in Computer Science</h3>
+                            <span class="node-institution">Sunway University | Active Undergraduate Track</span>
+                            <p>Currently in 1st Year 2nd Semester. Current courses selected: Object-Oriented Programming Fundamentals, Computer Mathematics, Computer Organisation, AI Foundation and Applications, and Web Fundamentals.</p>
+                        </div>
+                    </div>
+
+                    <!-- This is the second most recent - Sunway College -->
+                    <div class="timeline-node-item">
+                        <div class="node-marker-dot"></div>
+                        <div class="node-meta-payload">
+                            <span class="node-timestamp-tag">2025</span>
+                            <h3>Foundation in Arts (Pre-University)</h3>
+                            <span class="node-institution">Sunway College | Graduated (CGPA: 4.0) with Distinction Honor Roll</span>
+                            <p>Achieved a perfect cumulative grade profile (CGPA 4.0), which is straight A+ for all subjects, entitled to RM 13,000 scholarship for BSc (Hons) in Computer Science. Scored an elite 97/100 total marks in Advanced Calculus and an astonishing 48/50 in Introduction to Business Management for finals.<br>
+                            Semester 1 (5A*): Culture: Arts and Expressions, Introduction to Computer Science, Introduction to Business: Management and Marketing, Language and Communication, Contemporary Business Mathematics<br>
+                            Semester 2 (4A*): Introduction to Programming, Communication: Audience and Context, Critical Thinking Skills, Mathematical Techniques and Analysis<br>
+                            Semester 3 (4A*): Language and Knowledge, Statistical Techniques, Calculus, Sustainability and Innovation</p>
+                        </div>
+                    </div>
+
+                    <!-- This is the third most recent - High School -->
+                    <div class="timeline-node-item">
+                        <div class="node-marker-dot"></div>
+                        <div class="node-meta-payload">
+                            <span class="node-timestamp-tag">2020 &ndash; 2024</span>
+                            <h3>High School Graduation (IGCSE Track)</h3>
+                            <span class="node-institution">Tzu Chi International School Kuala Lumpur | Graduated</span>
+                            <p>Completed secondary qualification track achieving exceptional distinction grades of 4A* and 2A, entitled to RM 5,000 scholarship for Sunway Pre-University.<br>
+                            4A*: Mathematics, Physics, Malay, ICT<br>
+                            2A: English, Calculus</p>
+                        </div>
+                    </div>
+
+                    <!-- This is the least recent - Primary School-->
+                    <div class="timeline-node-item">
+                        <div class="node-marker-dot"></div>
+                        <div class="node-meta-payload">
+                            <span class="node-timestamp-tag">2014 &ndash; 2019</span>
+                            <h3>Primary Education Qualification</h3>
+                            <span class="node-institution">SJK(C) Yoke Nam | Initial Foundation Track</span>
+                            <p>Completed foundational primary school education track, establishing strong mathematical skills, interest in science & computer technologies, and multilingual proficiency.</p>
+                        </div>
+                    </div>
+
+                </div>
+            </section>
+
+            <!-- Credentials & Certifications Section -->
+            <section class="details-card">
+                <h2>Credentials & Certifications</h2>
+                <div class="certs-grid-layout">
+                    
+                    <!-- Certificate Item 1: Foundation (Progress Report) -->
+                    <a href="./documents/24151037-FIA-202501.pdf" class="cert-item-link" target="_blank">
+                        <div class="cert-meta-box">
+                            <span class="cert-authority">Sunway College</span>
+                            <h3>Foundation in Arts (Pre-University) Certificate</h3>
+                            <p>Official distinction transcript recording a perfect 4.0 CGPA, straight A+ marks.</p>
+                            <div class="cert-action-view">View Academic Record &rarr;</div>
+                        </div>
+                    </a>
+
+                    <!-- Certificate Item 2: IGCSE (Electronic Statements of Results) -->
+                    <a href="./documents/LOKE HOK MUN_R1124.pdf" class="cert-item-link" target="_blank">
+                        <div class="cert-meta-box">
+                            <span class="cert-authority">Cambridge Assessment International Education</span>
+                            <h3>International General Certificate of Secondary Education (IGCSE)</h3>
+                            <p>Verified qualification certifying distinction performance across core technical streams.</p>
+                            <div class="cert-action-view">View Board Certificate &rarr;</div>
+                        </div>
+                    </a>
+
+                    <!-- Certificate Item 3: Gemini / Google Cloud (from Sunway University AI Foundations and Applications course) -->
+                    <a href="./documents/gemini_certification_for_university_students.pdf" class="cert-item-link" target="_blank">
+                        <div class="cert-meta-box">
+                            <span class="cert-authority">Google Cloud Ecosystem</span>
+                            <h3>Gemini Certified University Student</h3>
+                            <p>Articulate and demonstrate fundamental knowledge of generative AI concepts and Gemini's core features and capabilities in an educational context.</p>
+                            <div class="cert-action-view">View Technical Credential &rarr;</div>
+                        </div>
+                    </a>
+
+                </div>
+            </section>
+
+            <!-- Featured Project Highlights Section -->
+            <section class="details-card">
+                <h2>Production Repository Highlights</h2>
+                <div class="projects-flex-column-layout">
+                    
+                    <!-- Project Card 1: Valoshop (current Web Fundemental Group Project)-->
+                    <a href="../../valoshop-project/index.html" class="project-item-card layout-portal-link" target="_blank">
+                        <div class="project-main-content">
+                            <div class="project-card-header">
+                                <h3>Valoshop - E-Commerce Platform</h3>
+                                <span class="project-tag">System Core</span>
+                            </div>
+                            <p class="project-description">Engineered a dynamic data catalogue dashboard integrating multiple string keyword queries, live asset price calculations, and highly responsive inspection layers for Valorant weapon skins.</p>
+                            <div class="project-note-box">
+                                <strong>Architecture Note:</strong> The database array handles massive content datasets safely. Content is limited due to large file sizes of weapon skin assets, otherwise programme is highly scalable.
+                            </div>
+                            <div class="card-action-hint">
+                                <span>Launch Live Platform</span>
+                                <strong>&rarr;</strong>
+                            </div>
+                        </div>
+                        <div class="project-image-wrapper">
+                            <img src="./images/ValoshopProject.png" alt="Valoshop Catalog Interface Dashboard Preview">
+                        </div>
+                    </a>
+                        
+                    <!-- Project Card 2: TGV Booking (OOP Group Project) -->
+                    <a href="./documents/Main.java" class="project-item-card layout-portal-link" target="_blank">
+                        <div class="project-main-content">
+                            <div class="project-card-header">
+                                <h3>TGV Cinemas Booking System</h3>
+                                <span class="project-tag">OOP Engine</span>
+                            </div>
+                            <p class="project-description">Constructed a TGV Cinemas Booking System. The system is also very user-friendly and robust, featuring live-seat layouts, with [X X] displayed when a seat is occupied to prevent double booking.</p>
+                            <div class="project-note-box">
+                                <strong>Technical Environment:</strong> Pure Java execution using custom <code>Object-Oriented</code> concepts like encapsulation, inheritance, polymorphism and aggregation.
+                            </div>
+                            <div class="card-action-hint">
+                                <span>View Source Main.java</span>
+                                <strong>&rarr;</strong>
+                            </div>
+                        </div>
+                        <div class="project-image-wrapper">
+                            <img src="./images/TGVProject.png" alt="TGV Booking Console Interface Screenshot">
+                        </div>
+                    </a>
+
+                    <!-- Project Card 3: GoCar Application (Foundation Sem 2 Group Project) -->
+                    <a href="./documents/GoCarPickupLocation.java" class="project-item-card layout-portal-link" target="_blank">
+                        <div class="project-main-content">
+                            <div class="project-card-header">
+                                <h3>GoCar Desktop Application Simulation</h3>
+                                <span class="project-tag">Java GUI Platform</span>
+                            </div>
+                            <p class="project-description">Developed during Foundation Semester 2 Introduction to Programming. This project heavily features Java Swing for creating interactive desktop applications. In this case, GoCar application.</p>
+                            <div class="project-note-box">
+                                <strong>Technical Environment:</strong> Pure Java execution using custom <code>JOptionPane</code> libraries.
+                            </div>
+                            <div class="card-action-hint">
+                                <span>View Source Code Platform</span>
+                                <strong>&rarr;</strong>
+                            </div>
+                        </div>
+                        <div class="project-image-wrapper">
+                            <img src="./images/GoCarProject.png" alt="GoCar Desktop Application Interface Screen Preview">
+                        </div>
+                    </a>
+
+                </div>
+            </section>
+            
+            <!-- Academic Motivation Section (why Computer Science) -->
+            <section class="portfolio-bio-section">
+                <h2>Philosophy & Technological Drive</h2>
+                <div class="bio-content-panel">
+                    <p>
+                        My passion for technology started at a young age when I was fascinated, and amazed by how computers work. I was curious about how software and hardware interacts with each other, and how they can be optimized to perform better. Personally, I also follow the latest news about computer technologies, like new PC hardwares and innovative software, they appear in my social media feeds as the algorithm knows I am interested in this topic. Knowing that AI will be the future, and that technology is advancing forward every day, I know that Computer Science is the right path for me to pursue my passion and contribute to the world of technology. Hence, I am excited to learn more about programming, computer systems, as well as front-end optimization, and I am eager to apply my knowledge to real-world projects and challenges. 
+                    </p>
+                </div>
+            </section>
+            
+        </div>
+
+        <!-- Contact Footer Component (Email, GitHub, Phone Number on Request only) -->
+        <footer id="contact-section" class="portfolio-footer">
+            <h2>Let's Connect</h2>
+            <div class="contact-grid">
+    
+            <a href="mailto:24151037@imail.sunway.edu.my" class="contact-item-link">
+                <div class="contact-bubble">
+                    <strong>Email:</strong>
+                    <span>24151037@imail.sunway.edu.my</span>
+                </div>
+            </a>
+            
+            <a href="https://github.com/hm-loke" class="contact-item-link" target="_blank">
+                <div class="contact-bubble">
+                    <strong>GitHub:</strong>
+                    <span>github.com/hm-loke</span>
+                </div>
+            </a>
+
+            <div class="contact-bubble">
+                <strong>Phone:</strong>
+                <span>+60 Line (On Request)</span>
+            </div>
+        </div>
+
+            <!-- Basic Copyright Notice as Good Practice -->
+            <p class="portfolio-copyright">&copy; 2026 Loke Hok Mun. Clean Architecture Blueprint.</p>
+        </footer>
+
+    </main>
+
+    <!-- Linking JavaScript Theme Toggle function to show dynamic theme switching for individual portfolio webpage -->
+    <script src="./js/24151037_portfolio.js"></script>
+</body>
+</html>

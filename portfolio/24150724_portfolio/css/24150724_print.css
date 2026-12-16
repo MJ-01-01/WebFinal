@@ -1,0 +1,61 @@
+/* 24150724_print.css — print / "download CV" view
+   this only loads when the page is printed (see media="print" in the HTML),
+   it turns the dark glass theme into something readable on paper / as a PDF */
+
+@page { margin: 2cm; }
+
+/* flip dark theme to light for print, nobody wants to print a black background */
+body { background: #fff !important; color: #111 !important; }
+
+/* strip out anything that only makes sense on screen: nav, CV button (you're already
+   printing it), footer just adds noise on a printed CV */
+.navbar, .nav-cta, footer, #cvBtn { display: none !important; }
+
+/* glass/blur effect doesn't print well, so cards become plain bordered boxes instead,
+   break-inside/page-break-inside stop a card from being split across two pages */
+.card {
+  background: #fff !important;
+  border: 1px solid #ccc !important;
+  backdrop-filter: none !important;
+  box-shadow: none !important;
+  break-inside: avoid;
+  page-break-inside: avoid;
+}
+
+/* less vertical padding since we're not trying to fill a screen anymore */
+.hero, .about, .highlight, .portfolio, .resume {
+  padding: 16px 0;
+}
+
+h1, h2, h3, h4 { color: #111 !important; }
+p, .about-description { color: #333 !important; }
+/* gold/red accent text would barely show up on paper, so these become plain grey */
+.section-label, .hero-label, .skill-level, .tag, .highlight-eyebrow, .timeline-place { color: #555 !important; }
+
+.profile-photo {
+  border: 1px solid #999 !important;
+  box-shadow: none !important;
+}
+
+/* education + skills side-by-side doesn't fit a printed page well, so stack them instead */
+.details-row { display: block; }
+.details-row .card { margin-bottom: 16px; }
+
+.timeline { border-left: 2px solid #999; }
+.timeline-item::before { background: #555 !important; border-color: #fff !important; }
+
+/* skill bars: kill the load-in animation and just show them fully filled, since a static
+   page has no "on load" moment to animate towards */
+.skill-track { background: #eee !important; }
+.skill-fill { background: #555 !important; transform: scaleX(1) !important; animation: none !important; }
+
+.pill { border-color: #999 !important; color: #444 !important; }
+
+/* same idea as details-row — project grid becomes a single column for print */
+.catalog-grid { display: block; }
+.project-card { border: 1px solid #ccc; margin-bottom: 12px; break-inside: avoid; }
+/* screenshots don't add much on a printed CV and just eat ink/space, so hide them */
+.project img { display: none; }
+
+/* stops the browser's default "print URLs after every link" behaviour */
+a[href]::after { content: ""; }

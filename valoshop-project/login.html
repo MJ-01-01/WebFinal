@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login</title>
+    <script src="./js/global.js" defer></script>
+    <script src="./js/login.js" defer></script>
+    <link rel="stylesheet" href="./css/auth_team.css">
+    <link rel="stylesheet" href="./css/global.css">
+</head>
+<!-- standard nav for all the pages -->
+<body>
+    <header class="site-header catalog-header">
+        <a href="./index.html" class="logo">VALOSHOP</a>
+        <nav class="catalog-nav" aria-label="Main Navigation">
+            <ul class="nav-links">
+                <li><a href="./index.html">Home</a></li>
+                <li><a href="./catalog.html">Catalogue</a></li>
+                <li><a href="./redeem.html">Redeem</a></li>
+                <li><a href="./team.html">Team</a></li>
+            </ul>
+            <div class="nav-actions">
+                <button class="theme-toggle" id="theme-toggle" type="button">🌙</button>
+                <ul class="nav-auth" id="loggedout-auth">
+                    <li><a href="./login.html" class="btn-login">Log In</a></li>
+                    <li><a href="./register.html" class="btn-signup">Sign Up</a></li>
+                </ul>
+                <ul class="nav-auth" id="loggedin-auth">
+                    <li><button class="btn-logout" id="logoutBtn">Log Out</button></li>
+                </ul>
+            </div>
+        </nav>
+    </header>
+    <main id="login-page">
+    <h1 id="login-h1">Account Login</h1>
+    <!-- no pattern needed since both username and password will be checked against the actual ones stored in sessionStorage() -->
+    <div id="form-wrapper">
+    <form id="loginForm" autocomplete="off">
+    <h2>Riot Account</h2>
+    <div id="login-div">
+        <h3>Account Information</h3>
+        <label for="username">Username:</label>
+        <input 
+            type="text" 
+            id="username"
+            name="username"
+            placeholder="Name#Tag"
+            required>
+            <span class="error-text" id="username-error" aria-live="polite"></span>
+        <br>
+
+        <label for="password">Password:</label>
+        <div id="password-holder">
+            <input 
+                type="password" 
+                id="password"
+                name="password"
+                placeholder="Password"
+                required>
+                <span class="error-text" id="password-error" aria-live="polite"></span>
+            <img id="eyes" src="./assets/images/login/eye-close.png" alt="closed eye icon">
+        </div>
+        <br>
+        <div id="login-button">
+        <button id="submit-login" type="submit">Login</button>
+    <!-- Easy Navigation towards register for ease of access -->
+    </div>
+        <hr id="divider">
+        <h3 id="or">Or</h3>
+        <div class="or-option">
+            <a id="alternative-option" href="./register.html">
+                <img src="./assets/images/login/add.png" alt="register">
+                <span>Register</span>
+            </a>
+        </div>
+    </div>
+    </form>
+    </div>
+    </main>
+    <!-- standard footer included in all the pages as it claims these are all for education purpose only with semantic usagee of strong for SEO-->
+    <footer class="site-footer">
+        <div class="footer-disclaimer">
+            <p>This is a student project made for academic purposes only. Everything on this site is <strong>fake and not real</strong> it is <strong>not affiliated with or endorsed by Riot Games</strong>.</p>
+            <p>Please <strong>do not enter any real personal information</strong> (real names, real emails, real passwords, etc.). Any data you submit is stored locally in your browser only and is not sent anywhere.</p>
+            <p>However we are <strong>not responsible</strong> for any data you choose to enter or any consequences of using this demo site.</p>
+            <p class="footer-copy">&copy; 2026 Student Project For educational use only.</p>
+        </div>
+    </footer>
+</body>
+</html>

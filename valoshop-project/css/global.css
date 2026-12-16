@@ -1,0 +1,387 @@
+/* Global Central Variable Matrix (:root Tokens) */
+:root {
+    --valo-dark: #0f1115;
+    --valo-card: #1a1d24;
+    --valo-border: #2a2e38;
+    --valo-white: #f9f9f9;
+    --valo-muted: #a0a8b5;
+    --valo-red: #ff4655;
+    --valo-surface: #161920;
+    --valo-surface-2: #1c2531;
+    --valo-green: #2ecc71;
+    
+    --font-stack: 'Segoe UI', Impact, Arial, sans-serif;
+    --font-heading: 'Trebuchet MS', Arial, sans-serif;
+}
+
+body.light-theme {
+    --valo-dark: #f5f5f7;
+    --valo-card: #ffffff;
+    --valo-border: #e5e5ea;
+    --valo-white: #1d1d1f;
+    --valo-muted: #515154;
+    --valo-surface: #f8fafc;
+    --valo-surface-2: #f1f5f9;
+}
+
+/* Global Page Level Resets */
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+/* To prevent horizontal page spillover */
+html, body {
+    max-width: 100%;
+    overflow-x: hidden;
+}
+
+body {
+    background-color: var(--valo-dark);
+    color: var(--valo-white);
+    font-family: var(--font-stack);
+    line-height: 1.6;
+    transition: background-color 0.3s ease, color 0.3s ease;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+}
+
+img {
+    width: 100%;
+    display: block;
+}
+
+a {
+    text-decoration: none;
+    color: inherit;
+}
+
+ul {
+    list-style: none;
+}
+
+h1, h2, h3 {
+    font-family: var(--font-heading);
+    letter-spacing: 0.5px;
+}
+
+/* Common Section Layout Rules */
+.catalog-container {
+    max-width: 1200px;
+    width: 100%;
+    margin: 0 auto;
+    padding: 20px;
+    flex: 1 0 auto;
+    box-sizing: border-box;
+}
+
+/* BASE MOBILE LAYER: Default phone structures (Mobile-First Rule as taught in good practice slides) */
+.catalog-header {
+    background-color: var(--valo-card);
+    border-bottom: 1px solid var(--valo-border);
+    padding: 15px 20px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 15px;
+    text-align: center;
+    width: 100%;
+    box-sizing: border-box;
+}
+
+.logo {
+    color: var(--valo-red);
+    font-weight: 800;
+    font-size: 1.5rem;
+    letter-spacing: 1px;
+}
+
+.catalog-nav {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 15px;
+    width: 100%;
+}
+
+.nav-links, .nav-auth {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 15px;
+}
+
+.nav-links a {
+    color: var(--valo-white);
+    font-weight: 600;
+    font-size: 0.95rem;
+    transition: color 0.3s ease;
+}
+
+.nav-links a:hover,
+.nav-links a.active {
+    color: var(--valo-red);
+}
+
+.nav-actions {
+    display: flex;
+    align-items: center;
+    flex-direction: column;
+    gap: 15px;
+    width: 100%;
+}
+
+.theme-toggle {
+    background: transparent;
+    border: 1px solid var(--valo-border);
+    color: var(--valo-white);
+    padding: 6px 12px;
+    border-radius: 4px;
+    cursor: pointer;
+    font-size: 1.1rem;
+}
+
+.btn-login, .btn-signup, .btn-logout {
+    font-weight: 600;
+    font-size: 0.9rem;
+    padding: 8px 16px;
+    border-radius: 4px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    text-align: center;
+    width: 100%; /* Full screen width button stacks for mobile viewports */
+}
+
+.btn-login {
+    color: var(--valo-white);
+    border: 1px solid var(--valo-border);
+}
+
+.btn-signup {
+    background-color: var(--valo-red);
+    color: white;
+    border: 1px solid var(--valo-red);
+}
+
+.btn-logout {
+    background: transparent;
+    color: var(--valo-white);
+    border: 1px solid var(--valo-red);
+}
+
+.btn-logout:hover {
+    background-color: var(--valo-red);
+}
+
+/* Rarity System Assets Styling */
+.card-rarity-badge {
+    align-self: flex-start;
+    font-size: 0.75rem;
+    font-weight: bold;
+    text-transform: uppercase;
+    padding: 4px 8px;
+    border-radius: 4px;
+    background-color: var(--valo-border);
+    color: var(--valo-muted);
+    margin-bottom: 15px;
+}
+.card-rarity-badge.premium { color: #f5b942; background-color: rgba(245, 185, 66, 0.1); }
+.card-rarity-badge.exclusive { color: #d142f5; background-color: rgba(209, 66, 245, 0.1); }
+.card-rarity-badge.ultra { color: #42f5e0; background-color: rgba(66, 245, 224, 0.1); }
+
+.weapon-image-frame {
+    width: 100%;
+    height: 160px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-bottom: 15px;
+    position: relative;
+    overflow: hidden;
+}
+
+.weapon-image-frame img,
+.weapon-image-frame video {
+    max-width: 90%;
+    max-height: 100%;
+    object-fit: contain;
+}
+
+.price-matrix {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 15px;
+}
+
+.original-price {
+    color: var(--valo-muted);
+    text-decoration: line-through;
+    font-size: 0.9rem;
+}
+
+.discounted-price {
+    color: var(--valo-red);
+    font-weight: 700;
+    font-size: 1.15rem;
+}
+
+.modal-overlay {
+    position: fixed;
+    top: 0; left: 0; width: 100%; height: 100%;
+    background-color: rgba(15, 17, 21, 0.85);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 1000;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.3s ease;
+}
+.modal-overlay.open-modal {
+    opacity: 1;
+    pointer-events: auto;
+}
+
+body.light-theme .skin-highlight-preview,
+body.light-theme .voucher-display-container {
+    background-color: rgba(0, 0, 0, 0.05);
+}
+
+.site-footer {
+    background-color: var(--valo-card);
+    color: var(--valo-white);
+    border-top: 3px solid var(--valo-red);
+    padding: 1rem 1rem;
+    margin-top: 15%;
+    font-size: 0.85rem;
+    line-height: 1.5;
+    text-align: center;
+}
+.footer-disclaimer p {
+    margin: 8px auto;
+    color: var(--valo-muted);
+}
+
+.footer-disclaimer strong {
+    color: var(--valo-white);
+}
+
+.footer-copy {
+    margin-top: 16px;
+    opacity: 0.6;
+    font-size: 0.75rem;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+}
+
+/* MEDIA RESPONSIVENESS (Centralized for clean architecture) */
+
+/* VIEWPORT NODE 2: TABLET LAYOUTS (Widths starting at 768px) */
+@media (min-width: 768px) {
+    .catalog-header {
+        flex-direction: row !important;
+        align-items: center !important;
+        justify-content: space-between !important;
+        padding: 15px 30px;
+        width: 100% !important;
+    }
+
+    .catalog-nav {
+        flex-direction: row !important;
+        align-items: center !important;
+        justify-content: space-between !important;
+        flex: 1 !important; 
+        margin-left: 40px !important; 
+        width: auto !important;
+    }
+
+    .nav-actions {
+        flex-direction: row;
+        width: auto;
+    }
+
+    .btn-login, .btn-signup, .btn-logout {
+        width: auto;
+    }
+
+    .catalog-container {
+        padding: 40px 20px;
+    }
+
+    /* catalog.html Centralized Layout Updates */
+    .controls-wrapper {
+        display: flex !important;
+        flex-direction: column !important;
+        align-items: stretch !important;
+    }
+
+    .controls-main-row {
+        display: flex !important;
+        flex-direction: row !important;
+        align-items: center !important;
+        justify-content: space-between !important;
+        gap: 20px !important;
+    }
+
+    .search-box {
+        flex: 1 !important;
+        min-width: 200px !important;
+        max-width: 280px !important;
+    }
+
+    .filter-group {
+        justify-content: flex-start !important;
+        overflow-x: auto !important; 
+    }
+
+    .subcategory-filter-row {
+        justify-content: flex-start !important;
+        overflow-x: auto !important;
+        flex-wrap: nowrap !important;
+    }
+
+    /* catalog.html Grid Updates to 2 columns for tablet screens */
+    .grid-layout { 
+        grid-template-columns: repeat(2, 1fr) !important; 
+    }
+
+    /* index.html Centralized Layout Updates */
+    .hero h1 { font-size: 60px !important; }
+    .btn { width: auto !important; }
+    .featured, .why, .testimonial, .cta { padding: 100px 8% !important; }
+
+    /* redeem.html Centralized Layout Updates */
+    .community-grid { grid-template-columns: 1fr 1.5fr !important; }
+    .voucher-input-group { flex-direction: row !important; }
+    .btn-luxury-action { padding: 0 35px !important; }
+
+    /* auth_team.css Centralized Layout Updates */
+    #team-page { padding: 60px 2rem !important; }
+    #team-members { grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)) !important; }
+}
+
+/* VIEWPORT NODE 3: PC MONITOR OVERRIDES (Widths starting at 1024px) */
+@media (min-width: 1024px) {
+    .catalog-header {
+        padding: 15px 40px;
+    }
+
+    .filter-group {
+        justify-content: center !important;
+        overflow-x: visible !important;
+    }
+
+    .subcategory-filter-row {
+        justify-content: center !important;
+        overflow-x: visible !important;
+        flex-wrap: wrap !important;
+    }
+
+    /* catalog.html Grid Updates to 3 columns for larger screens */
+    .grid-layout { 
+        grid-template-columns: repeat(3, 1fr) !important; 
+    }
+}

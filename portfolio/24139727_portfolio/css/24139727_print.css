@@ -1,0 +1,159 @@
+/* ================================================================
+   PRINT STYLES - Samat Zhusupov Portfolio
+   Optimized for CV printing and PDF export
+   ================================================================ */
+
+/* ===== PAGE SETUP ===== */
+@page {
+    margin: 2cm;
+}
+
+/* ===== RESET FOR PRINT ===== */
+* {
+    background: transparent !important;
+    color: #000 !important;
+    box-shadow: none !important;
+}
+
+/* ===== HIDE NON-ESSENTIAL ELEMENTS ===== */
+.navbar,
+.nav-links,
+.btn,
+#cvBtn,
+.footer,
+.project-link,
+.scroll-offset,
+body::before,
+body::after {
+    display: none !important;
+}
+
+/* ===== CONTAINER ===== */
+.container {
+    background: #fff !important;
+    padding: 0 !important;
+    border: none !important;
+    box-shadow: none !important;
+    backdrop-filter: none !important;
+}
+
+/* ===== HEADER ===== */
+.header {
+    border-bottom: 2px solid #000 !important;
+    margin-bottom: 20px !important;
+}
+
+.avatar {
+    float: left;
+    width: 70px;
+    height: 90px;
+    margin-right: 20px;
+    border: 1px solid #000 !important;
+}
+
+.avatar:hover {
+    transform: none !important;
+}
+
+.header-info h1 {
+    font-size: 20pt !important;
+    color: #000 !important;
+}
+
+/* ===== SECTIONS ===== */
+.section h2 {
+    border-left: 3px solid #000 !important;
+    color: #000 !important;
+}
+
+/* ===== TIMELINE ===== */
+.timeline {
+    border-left: 2px solid #000 !important;
+}
+
+.timeline-item::before {
+    background: #000 !important;
+}
+
+.timeline-item h3 {
+    color: #000 !important;
+}
+
+.timeline-item p {
+    color: #333 !important;
+}
+
+/* ===== SKILLS ===== */
+.skill-head {
+    color: #000 !important;
+}
+
+.skill-level {
+    color: #000 !important;
+}
+
+.skill-track {
+    background: #eee !important;
+    border: 1px solid #ccc !important;
+}
+
+.skill-fill {
+    background: #000 !important;
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+}
+
+/* ===== PROJECTS ===== */
+.project-image {
+    display: none !important;
+}
+
+.project-card {
+    border: 1px solid #000 !important;
+    margin-bottom: 12px !important;
+    background: #fff !important;
+}
+
+.project-content h3 {
+    color: #000 !important;
+}
+
+.project-content p {
+    color: #333 !important;
+}
+
+/* ===== PASSION BOX ===== */
+.passion-box {
+    background: #fff !important;
+    border-left: 3px solid #000 !important;
+    color: #000 !important;
+}
+
+/* ===== CONTACT ===== */
+.contact-links a {
+    display: inline-block !important;
+    background: #fff !important;
+    border: 1px solid #000 !important;
+    color: #000 !important;
+    padding: 5px 15px !important;
+    text-decoration: none !important;
+}
+
+/* ===== SHOW URLS AFTER LINKS ===== */
+a[href]::after {
+    content: " (" attr(href) ")";
+    font-size: 9pt;
+    color: #555;
+}
+
+/* ===== HIDE ICONS ===== */
+i {
+    display: none !important;
+}
+
+/* ===== PREVENT CONTENT FROM BREAKING ACROSS PAGES ===== */
+.section,
+.project-card,
+.timeline-item {
+    break-inside: avoid;
+}

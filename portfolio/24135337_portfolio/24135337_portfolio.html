@@ -1,0 +1,223 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Miguel's Portfolio</title>
+<link rel="stylesheet" href="./css/24135337_portfolio.css">
+<link rel="stylesheet" href="./css/24135337_print.css" media="print">
+</head>
+<body>
+<main id="miguel-page">
+
+<!--  NAVBAR  -->
+<header class="navbar">
+  <div class="container">
+    <div class="logo"><a href="#">M.</a></div>
+    <nav class="nav-links">
+      <a href="#home">Home</a>
+      <a href="#about">About</a>
+      <a href="#portfolio">Portfolio</a>
+      <a href="#education">Education</a>
+    </nav>
+    <a href="#contact" class="btn btn-primary nav-cta">Let's Talk</a>
+  </div>
+  
+</header>
+
+<!--  HERO SECTION  -->
+<section class="hero" id="home">
+  <div class="hero-overlay"></div>
+  <div class="container hero-content">
+    <p class="hero-label">// Hi, I am Miguel</p>
+    <h1>Aspiring Software<br><em>Engineer</em></h1>
+    <p>I enjoy building clean, functional software and learning new tools along the way. Currently studying Software Engineering and working on projects that put that learning into practice.</p>
+    <div class="hero-actions">
+      <a href="#contact" class="btn btn-primary">Contact me</a>
+      <a href="#portfolio" class="btn btn-outline">Portfolio</a>
+    </div>
+  </div>  
+</section>
+
+<!--  ABOUT SECTION — photo left, skills right  -->
+<section class="about" id="about">
+  <div class="container about-row">
+    <img class="about-figure" src="./images/miguelProfile.jpg" alt="Portrait photo of Mig">
+
+    <div class="about-text">
+      <p class="section-label">About Me</p>
+      <h2>Where my skills<br>currently stand</h2>
+      <p class="about-description">I'm a Software Engineering student at Sunway University. Here's where my mastery currently sits across the languages/markup I use most.</p>
+
+      <!-- single-value progress bars: Low = under 30%, Mid = 50%, High = above 70% -->
+      <div class="skills">
+        <div class="skill-row python">
+            <div class="skill-head">
+            <span>Python</span>
+            <span class="skill-level">High</span>
+            </div>
+            <div class="skill-track">
+            <div class="skill-fill"></div>
+            </div>
+        </div>
+
+        <div class="skill-row java">
+            <div class="skill-head">
+            <span>Java</span>
+            <span class="skill-level">Medium</span>
+            </div>
+            <div class="skill-track">
+            <div class="skill-fill"></div>
+            </div>
+        </div>
+
+        <div class="skill-row css">
+            <div class="skill-head">
+            <span>CSS</span>
+            <span class="skill-level">Medium</span></div>
+            
+            <div class="skill-track">
+            <div class="skill-fill"></div>
+            </div>
+            
+        </div>
+
+        <div class="skill-row html">
+            <div class="skill-head">
+            <span>HTML</span>
+            <span class="skill-level">High</span>
+            </div>
+            <div class="skill-track">
+            <div class="skill-fill"></div>
+            </div>
+        </div>
+
+        <div class="skill-row javascript">
+            <div class="skill-head">
+            <span>JavaScript</span>
+            <span class="skill-level">Medium-Low</span>
+            </div>
+            <div class="skill-track">
+            <div class="skill-fill"></div>
+            </div>
+        </div>
+        </div>
+        
+</section>
+
+<!--  PROJECT CATALOG SECTION (Grid, min 1 / max 3 per row)  -->
+<section class="portfolio" id="portfolio">
+  <div class="container">
+    <p class="section-label">My Projects</p>
+    <h2>A few things I've built<br>while studying</h2>
+
+    <div class="catalog-grid">
+
+      <!-- Project 1: a live website, so the whole card is a clickable link -->
+      <a class="project-card" href="../.././valoshop-project/index.html">
+        <div class="project"><img src="./images/miguelProject1.png" alt="image of the Valoshop interface"></div>
+        <div class="info">
+          <span class="tag">Website</span>
+          <h4>Valoshop</h4>
+          <p>Part of the team that built it for our final project for web fundamental subject. <br>
+        I handled authorization which included register.html and login.html. Additionally i did the navbar with a working login, signup, and logout feature <br>
+    I also did the team.html as well as the footer</p>
+        </div>
+      </a>
+
+      <!-- Project 2: image only, no link -->
+      <div class="project-card">    
+        <div class="project"><img src="./images/miguelProject2.png" alt="image of the Farming interface"></div>
+        <div class="info">
+          <span class="tag">Python</span>
+          <h4>Auto Farmer</h4>
+          <p>A web based auto farmer for a game i played purely from python and flask. <br>
+        This only run locally and not out in the web</p>
+        </div>
+      </div>
+
+      <!-- Project 3: image only, no link -->
+      <div class="project-card">
+        <div class="project"><img src="./images/miguelProject3.png" alt="image of the YTgrab interface"></div>
+        <div class="info">
+          <span class="tag">Python</span>
+          <h4>YTgrab</h4>
+          <p>A useful tool that accepts youtube url which will then be downloaded on your device. <br>
+        similar to my other project this also only run locally</p>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!--  EDUCATION SECTION  -->
+<section class="education" id="education">
+  <div class="container">
+    <p class="section-label">Education</p>
+    <h2>timeline and Certificates</h2>
+    <h3>timeline</h3>
+
+  <div class="timeline">
+    <div class="timeline-item">
+      <h4>2010 &ndash; 2020 &#124; Kindergarten to High School</h4>
+      <p>Completed my kindergarten, primary, and junior high school education, building a strong academic foundation.</p>
+    </div>
+
+    <div class="timeline-item">
+      <h4>2021 &ndash; 2023 &#124; Senior High School (STEM)</h4>
+      <p>Completed the Science, Technology, Engineering, and Mathematics (STEM) strand, strengthening my analytical and problem-solving skills.</p>
+    </div>
+
+    <div class="timeline-item">
+      <h4>2024 &ndash; 2025 &#124; Foundation in Arts (FIA)</h4>
+      <p>Moved to Malaysia and completed the Foundation in Arts programme at Sunway University.</p>
+    </div>
+
+    <div class="timeline-item">
+      <h4>2025 &ndash; Present &#124; Bachelor of Software Engineering</h4>
+      <p>Currently pursuing a Bachelor of Software Engineering at Sunway University, focusing on software development and engineering principles.</p>
+    </div>
+  </div>
+
+    <h3>A few Online certifications</h3><br>
+    <!-- Certificates from online courses -->
+    <div class="certs-row">
+      <div class="cert-card">
+        <img src="./images/miguelCS50PCertificate.png" alt="Certificate from online course 1">
+        <p>Harvard CS50 Python</p>
+      </div>
+      <div class="cert-card">
+        <img src="./images/miguelCS50xcertificate.png" alt="Certificate from online course 2">
+        <p>Harvard CS50x Computer Science</p>
+      </div>
+      
+    </div>
+  </div>
+</section>
+
+<!--  RESUME / CV SECTION  -->
+<section class="resume" id="contact">
+  <div class="container">
+    <p class="section-label">Get in touch</p>
+    <h2>Let's Work Together</h2>
+    <p>Want the full breakdown of my background, skills, and experience?</p>
+  <br>
+    <button id="cvBtn" class="btn btn-primary" type="button">
+      Download CV
+    </button>
+    <div class="resume-links">
+      <a href="https://github.com/MJ-01-01" target="_blank" rel="noopener noreferrer">GitHub</a>
+      <span>/</span>
+      <a href="https://www.linkedin.com/in/jan-miguel-milan-61a81b384/" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="container">© 2026 Miguel - Aspiring Software Engineer. All rights reserved.</div>
+</footer>
+</main>
+<script src="./js/24135337_portfolio.js"></script>
+</body>
+</html>

@@ -1,0 +1,489 @@
+/*  Color palette & theme variables 
+   Warm off-white background with a matte gold accent.
+   Keeping everything scoped under #miguel-page so this doesn't
+   leak out and mess with other stuff on the page. */
+#miguel-page {
+  --color-bg: #0F0F10;          /* near-black, matte */
+  --color-bg-alt: #1A1A1C;      /* slightly lighter charcoal panel */
+  --color-bg-deep: #000000;
+  --color-text: #F5F3ED;        /* off-white text on dark bg */
+  --color-text-muted: #A8A6A0;  /* secondary text on dark bg */
+  --color-text-on-accent: #1A1812;
+  --color-accent: #FFB800;      /* neon gold */
+  --color-accent-2: #FFDD55;    /* bright glowing gold */
+  --color-line: rgba(245,243,237,0.12);
+  --color-line-soft: rgba(245,243,237,0.07);
+  --color-card: #1E1E20;        /* dark card surface instead of white */
+  --color-bar: rgb(0, 200, 60);
+}
+/* remove default body margin so the hero can go edge-to-edge,
+   and make anchor-link scrolling smooth instead of jumpy */
+body { margin: 0; }
+html { scroll-behavior: smooth; }
+
+/*   Base styles   */
+#miguel-page {
+  background: var(--color-bg);
+  color: var(--color-text);
+  font-family: Arial, Helvetica, sans-serif;
+  font-size: 1rem;
+  line-height: 1.6;
+}
+#miguel-page * { box-sizing: border-box; } 
+#miguel-page img { max-width: 100%; display: block; } /* images stay responsive, no inline gaps */
+#miguel-page a { color: inherit; text-decoration: none; }
+#miguel-page h1, #miguel-page h2, #miguel-page h3, #miguel-page h4 {
+  margin: 0;
+  font-weight: 700;
+  letter-spacing: -0.01em; /* tightens up the big headings a bit */
+}
+#miguel-page p { margin: 0; }
+#miguel-page button { font-family: inherit; cursor: pointer; }
+
+/* main content wrapper, centers everything and caps the width */
+#miguel-page .container {
+  max-width: 71.25rem; /* 1140px */
+  margin: 0 auto;
+  padding: 0 1.4rem;
+}
+
+/* small uppercase label used above headings across sections
+   e.g. "ABOUT ME", "PROJECTS" etc */
+#miguel-page .section-label {
+  font-size: 0.8rem;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--color-accent);
+  margin: 0 0 0.9rem;
+}
+
+#miguel-page section h2 {
+  font-size: clamp(1.75rem, 4vw, 2.5rem); /* scales with viewport, min/max clamped */
+  line-height: 1.15;
+  margin: 0 0 1.1rem;
+}
+
+/*   Buttons   */
+#miguel-page .btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6rem;
+  padding: 0.8rem 1.6rem;
+  font-size: 0.9rem;
+  font-weight: 700;
+  letter-spacing: 0.01em;
+  border-radius: 2px;
+  border: 1px solid transparent;
+}
+/* solid dark button, main CTA style */
+#miguel-page .btn-primary {
+  background: var(--color-accent);
+  color: var(--color-text-on-accent);
+  border-color: var(--color-accent);
+}
+#miguel-page .btn-primary:hover {
+  background: var(--color-accent-2);
+  border-color: var(--color-accent-2);
+  color: var(--color-text-on-accent);
+}
+/* outlined/secondary button */
+#miguel-page .btn-outline {
+  background: transparent;
+  color: var(--color-text);
+  border-color: var(--color-line);
+}
+#miguel-page .btn-outline:hover {
+  border-color: var(--color-text);
+}
+
+/*   Navbar (flex)   */
+#miguel-page .navbar {
+  position: sticky;
+  top: 0;
+  z-index: 50; /* keep it above the hero image/overlay */
+  background: var(--color-bg);
+  border-bottom: 1px solid var(--color-line-soft);
+}
+#miguel-page .navbar .container {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap; /* lets nav links drop to their own row on small screens */
+  height: auto;
+  padding: 1rem 1.4rem;
+}
+#miguel-page .logo {
+  font-size: 1.1rem;
+  font-weight: 700;
+  color: var(--color-accent);
+  letter-spacing: 0.02em;
+}
+/* on mobile these wrap below the logo/CTA row (order: 3), then
+   get pulled back inline once the screen's wide enough (see media query) */
+#miguel-page .nav-links {
+  display: flex;
+  order: 3;
+  width: 100%;
+  justify-content: center;
+  gap: 1.2rem;
+  margin-top: 0.8rem;
+}
+#miguel-page .nav-links a {
+  font-size: 0.9rem;
+  font-weight: 500;
+  color: var(--color-text-muted);
+}
+#miguel-page .nav-links a:hover { color: var(--color-text); }
+#miguel-page .nav-cta { padding: 0.6rem 1.4rem; font-size: 0.85rem; }
+
+/*   Hero section   */
+#miguel-page .hero {
+  background-image: url("../images/miguelbackground.png");
+  position: relative;
+  min-height: 92dvh; /* nearly full viewport height, dvh so mobile browser chrome doesn't cause jumpiness */
+  display: flex;
+  align-items: flex-end; /* content sits toward the bottom of the hero */
+  background-color: var(--color-bg); /* fallback while the image loads */
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+  overflow: hidden;
+}
+/* dark gradient over the hero image so the white text stays readable,
+   fades out toward the top so the image isn't fully hidden */
+#miguel-page .hero-overlay {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(0deg, rgba(15,13,9,0.88) 0%, rgba(15,13,9,0.55) 45%, rgba(15,13,9,0.35) 100%);
+}
+#miguel-page .hero-content {
+  position: relative;
+  z-index: 2; /* sit above the overlay */
+  padding-top: 5.6rem;
+  padding-bottom: 4rem;
+  max-width: 47.5rem;
+  display: flex;
+  flex-direction: column;
+}
+#miguel-page .hero-label {
+  font-size: 0.8rem;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  color: var(--color-accent-2);
+  margin: 0 0 1.1rem;
+}
+#miguel-page .hero h1 {
+  color: var(--color-text);
+  font-size: clamp(2.5rem, 6vw, 4.25rem);
+  line-height: 1.06;
+  margin: 0 0 1.4rem;
+}
+/* italic accent-colored word inside the hero heading, e.g. <em>Developer</em> */
+#miguel-page .hero h1 em {
+  font-style: italic;
+  color: var(--color-accent-2);
+}
+#miguel-page .hero-content > p {
+  color: rgba(250,248,243,0.78);
+  font-size: 1.05rem;
+  max-width: 32.5rem;
+  margin-bottom: 2.1rem;
+}
+#miguel-page .hero-actions { display: flex; gap: 1rem; flex-wrap: wrap; }
+/* override the outline button colors for the dark hero background */
+#miguel-page .hero .btn-outline {
+  color: var(--color-text);
+  border-color: rgba(250,248,243,0.4);
+}
+#miguel-page .hero .btn-outline:hover { border-color: var(--color-text); }
+
+/*   About: photo left / skills right  
+   stacked on mobile, side-by-side once the screen is wide enough
+   (see the 861px media query below) */
+#miguel-page .about { padding: 5rem 0; }
+#miguel-page .about-row {
+  display: flex;
+  align-items: center;
+  flex-direction: column;
+  gap: 4.5rem;
+}
+#miguel-page .about-figure {
+  flex: 0 0 auto;
+  width: 100%;
+  max-width: 22.5rem;
+  margin: 0 auto;
+  aspect-ratio: 4 / 5;
+  object-fit: cover;
+  object-position: center;
+  background-color: var(--color-bg-alt); /* shows while the photo loads */
+  border-radius: 2px;
+  border: 1px solid transparent;
+  transition: transform 0.2s, border-color 0.2s;
+}
+#miguel-page .about-figure:hover {
+  transform: scale(1.02); /* subtle zoom on hover */
+  border-color: var(--color-accent);
+}
+#miguel-page .about-text { flex: 1; }
+
+#miguel-page .about-description { color: var(--color-text-muted); font-size: 1rem; margin: 1.1rem 0 2.5rem; max-width: 30rem; }
+
+/* skill bars list */
+#miguel-page .skills { display: flex; flex-direction: column; gap: 1.4rem; }
+#miguel-page .skill-head {
+  display: flex;
+  justify-content: space-between;
+  font-size: 0.9rem;
+  margin-bottom: 0.55rem;
+}
+#miguel-page .skill-head span:first-child { font-weight: 700; } /* skill name */
+#miguel-page .skill-level {
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--color-text-muted);
+  align-self: center;
+}
+/* the empty grey track behind each skill bar */
+#miguel-page .skill-track {
+  height: 0.38rem;
+  background: var(--color-line-soft);
+  border-radius: 0.19rem;
+  overflow: hidden;
+}
+/* the actual filled bar - width per skill is set individually below */
+#miguel-page .skill-fill {
+  height: 100%;
+  background: var(--bar-color, var(--color-bar));
+  border-radius: 0.19rem;
+}
+/* Python */
+#miguel-page .skill-row.python .skill-fill {
+    width: 80%;
+}
+
+/* Java */
+#miguel-page .skill-row.java .skill-fill {
+    width: 55%;
+}
+
+/* CSS */
+#miguel-page .skill-row.css .skill-fill {
+    width: 50%;
+}
+
+/* HTML */
+#miguel-page .skill-row.html .skill-fill {
+    width: 70%;
+}
+
+/* JavaScript */
+#miguel-page .skill-row.javascript .skill-fill {
+    width: 45%;
+}
+
+/*   Portfolio (grid)   */
+#miguel-page .portfolio { padding: 5rem 0; background: var(--color-bg-alt); }
+#miguel-page .portfolio h2 { max-width: 38.75rem; }
+/* auto-fit grid so cards reflow themselves depending on screen width,
+   no need for manual breakpoints per column count */
+#miguel-page .catalog-grid {
+  margin-top: 3.5rem;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(17.5rem, 1fr));
+  gap: 1.75rem;
+}
+#miguel-page .project-card {
+  display: block;
+  background: var(--color-card);
+  border: 1px solid var(--color-line);
+  border-radius: 2px;
+  overflow: hidden;
+  transition: transform 0.2s, border-color 0.2s;
+}
+#miguel-page .project-card:hover{ 
+  transform: scale(1.02);
+  border-color: var(--color-accent);
+}
+#miguel-page .projects {
+  background-color: var(--color-bg-alt);
+  border-bottom: 1px solid var(--color-line);
+}
+#miguel-page .project-card .info { padding: 1.5rem 1.5rem 1.75rem; }
+/* little category tag on each project card, e.g. "PYTHON" or "WEB" */
+#miguel-page .tag {
+  display: inline-block;
+  font-size: 0.69rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--color-accent);
+  background: rgba(255,184,0,0.12);
+  padding: 0.25rem 0.56rem;
+  border-radius: 2px;
+  margin-bottom: 0.9rem;
+}
+#miguel-page .project-card h4 {
+  font-size: 1.2rem;
+  font-weight: 700;
+  margin-bottom: 0.5rem;
+}
+#miguel-page .project-card .info > p:last-child {
+  color: var(--color-text-muted);
+  font-size: 0.9rem;
+  line-height: 1.55;
+}
+
+/*   Education   */
+#miguel-page .education { padding: 5rem 0; }
+/* vertical line running down the left side of the timeline */
+#miguel-page .timeline {
+    margin: 2rem 0 4rem;
+    border-left: 3px solid var(--color-accent);
+    padding-left: 2rem;
+}
+
+#miguel-page .timeline-item {
+    position: relative;
+    margin-bottom: 2.5rem;
+}
+
+#miguel-page .timeline-item:last-child {
+    margin-bottom: 0;
+}
+
+/* the little dot marker sitting on the timeline for each entry */
+#miguel-page .timeline-item::before {
+    content: "";
+    position: absolute;
+    left: -2.45rem;
+    top: 0.4rem;
+    width: 12px;
+    height: 12px;
+    border-radius: 50%;
+    background: var(--color-accent);
+}
+
+#miguel-page .timeline-item h4 {
+    margin: 0 0 0.4rem;
+    font-size: 1.1rem;
+}
+
+#miguel-page .timeline-item p {
+    margin: 0;
+    color: var(--color-text-muted);
+}
+
+/* certificates row, sits below the timeline */
+#miguel-page .certs-heading {
+  margin-top: 5.5rem;
+  margin-bottom: 2rem;
+  font-size: 1.4rem;
+  font-weight: 700;
+}
+#miguel-page .certs-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1.5rem;
+}
+#miguel-page .cert-card {
+  flex: 1 1 13.75rem; /* grow/shrink but prefer ~220px, wraps naturally */
+  border: 1px solid var(--color-line);
+  border-radius: 2px;
+  overflow: hidden;
+  background: var(--color-card);
+  transition: transform 0.2s, border-color 0.2s;
+}
+#miguel-page .cert-card:hover {
+  transform: scale(1.02);
+  border-color: var(--color-accent);
+}
+#miguel-page .cert-card img { aspect-ratio: 4/3; object-fit: cover; }
+#miguel-page .cert-card p {
+  padding: 0.9rem 1rem;
+  font-size: 0.85rem;
+  color: var(--color-text-muted);
+  border-top: 1px solid var(--color-line-soft);
+}
+
+/*   Resume / Contact (flex)   
+   dark full-bleed band near the bottom of the page, centered content */
+#miguel-page .resume {
+  padding: 5.6rem 0;
+  background: var(--color-bg-deep);
+  color: var(--color-text);
+  text-align: center;
+}
+#miguel-page .resume .container {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+#miguel-page .resume .section-label { color: var(--color-accent-2); }
+#miguel-page .resume h2 { color: var(--color-text); margin-bottom: 1rem; }
+
+#miguel-page .resume-links {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  margin-top: 1.5rem;
+  font-size: 0.9rem;
+  color: var(--color-text-muted);
+}
+#miguel-page .resume-links a {
+  color: var(--color-text-muted);
+  transition: color 0.2s;
+}
+#miguel-page .resume-links a:hover {
+  color: var(--color-accent);
+}
+/*   Footer   */
+#miguel-page footer {
+  padding: 2rem 0;
+  font-size: 0.8rem;
+  color: var(--color-text-muted);
+  text-align: center;
+  border-top: 1px solid var(--color-line);
+}
+#miguel-page footer .container {
+  display: flex;
+  justify-content: center;
+}
+
+/*   Responsive (mobile-first)  
+   base styles above are for small screens, these media queries
+   widen things out as the viewport grows */
+@media (min-width: 601px) {
+  #miguel-page .container { padding: 0 2rem; }
+  #miguel-page .hero-content { padding-top: 7.5rem; padding-bottom: 6rem; }
+  #miguel-page .about,
+  #miguel-page .portfolio,
+  #miguel-page .education { padding: 7.5rem 0; }
+  #miguel-page .resume { padding: 8.1rem 0; }
+}
+
+@media (min-width: 861px) {
+  /* about section switches from stacked to side-by-side */
+  #miguel-page .about-row { flex-direction: row; }
+  #miguel-page .about-figure {
+    flex: 0 0 40%;
+    width: 100%;
+    max-width: 450px;
+    margin: 0;
+  }
+  /* navbar goes back to a single row, links inline next to the logo */
+  #miguel-page .navbar .container {
+    flex-wrap: nowrap;
+    height: 4.75rem;
+    padding: 0 2rem;
+  }
+  #miguel-page .nav-links {
+    order: 0;
+    width: auto;
+    justify-content: flex-start;
+    gap: 2.25rem;
+    margin-top: 0;
+  }
+}
